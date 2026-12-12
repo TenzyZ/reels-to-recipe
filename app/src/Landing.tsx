@@ -7,8 +7,11 @@ const TOTAL_VIEWS = RECIPES.reduce((a, r) => a + r.proof.totalViews, 0);
 const CREATORS = new Set(ALL_VIDEOS.map(({ v }) => v.platform + v.handle)).size;
 const TRY = ["marry-me-chicken", "dubai-chocolate", "birria-tacos"].map(bySlug);
 
-type Match = { r: Recipe; v: Video; live?: string };
-type Lookup = { error?: string; source?: string; video?: Video; slug?: string; recipe?: Recipe };
+type Spot = { name: string; venueUrl: string | null; area: string; maps: string; quote: string; video: Video };
+type Food = { why: string[]; spots: Spot[]; dubaiVideos: number; recipeBy: Video | null; curatedSlug: string | null };
+type Match = { r: Recipe; v: Video; live?: string; food?: Food };
+type NotFood = { video: Video; tags: string[]; caption: string };
+type Lookup = { error?: string; kind?: "recipe" | "food" | "notfood"; source?: string; video?: Video; slug?: string; recipe?: Recipe; food?: Food; tags?: string[]; caption?: string };
 const isLink = (s: string) => /^(https?:\/\/|www\.)|(tiktok|instagram|youtube|youtu)\.(com|be)/i.test(s.trim());
 const wait = (ms: number) => new Promise((res) => setTimeout(res, ms));
 
@@ -40,7 +43,8 @@ function Arrow() {
 export default function Landing() {
   const [url, setUrl] = useState("");
   const [error, setError] = useState<string | null>(null);
-  const [phase, setPhase] = useState<"idle" | "processing" | "book">("idle");
+  const [phase, setPhase] = useState<"idle" | "processing" | "book" | "notfood">("idle");
+  const [notFood, setNotFood] = useState<NotFood | null>(null);
   const [match, setMatch] = useState<Match | null>(null);
   const stage = useRef<HTMLDivElement>(null);
   const runId = useRef(0);
@@ -55,14 +59,18 @@ export default function Landing() {
     const minDelay = wait(3600);
     let next: Match | null = local;
     let failure: string | null = null;
+    let nf: NotFood | null = null;
     if (link) {
       try {
         const res = await fetch(`/api/lookup?url=${encodeURIComponent(value.trim())}`);
         const d: Lookup = await res.json();
         if (id !== runId.current) return;
-        if (res.ok && d.video) {
+        if (res.ok && d.video && d.kind === "notfood") {
+          nf = { video: d.video, tags: d.tags ?? [], caption: d.caption ?? "" };
+          next = null;
+        } else if (res.ok && d.video) {
           const r = d.recipe ?? (d.slug ? bySlug(d.slug) : undefined);
-          if (r) next = { r, v: d.video, live: d.source };
+          if (r) next = { r, v: d.video, live: d.source, food: d.food };
         } else failure = d.error ?? "Oriane couldn't read that link.";
       } catch {
         failure = "Couldn't reach Oriane. Check your connection and try again.";
@@ -72,12 +80,13 @@ export default function Landing() {
     }
     await minDelay;
     if (id !== runId.current) return;
+    if (nf) { setNotFood(nf); setPhase("notfood"); return; }
     if (!next) { setPhase("idle"); setError(failure ?? "We couldn't read that link."); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
     setPhase("book");
   };
   const tryOne = (r: Recipe, v: Video = r.source) => { setUrl(v.url); run(v.url); };
   const paste = async () => { try { const t = await navigator.clipboard.readText(); if (t) setUrl(t); } catch { /* clipboard blocked */ } };
-  const reset = () => { runId.current++; setPhase("idle"); setMatch(null); setUrl(""); window.scrollTo({ top: 0, behavior: "smooth" }); };
+  const reset = () => { runId.current++; setNotFood(null); setPhase("idle"); setMatch(null); setUrl(""); window.scrollTo({ top: 0, behavior: "smooth" }); };
 
   return (
     <div className="bg-cream text-ink min-h-full overflow-x-hidden">
@@ -103,7 +112,7 @@ export default function Landing() {
             Your saved reels,<br /><em className="text-tomato">finally</em> cooked.
           </h1>
           <p className="mt-6 text-lg text-muted max-w-xl mx-auto rise">
-            Paste a link to a cooking video. We read the caption and the transcript, check how many creators made the same dish, and write the recipe into your cookbook.
+            Paste any food video. Recipe reels become a cookbook page. Mukbangs and food reviews tell you what the dish is, where to eat it in Dubai, and how to make it at home.
           </p>
 
           <form onSubmit={(e) => { e.preventDefault(); run(url); }} className="mt-10 max-w-2xl mx-auto rise">
@@ -112,7 +121,7 @@ export default function Landing() {
               <input
                 value={url}
                 onChange={(e) => { setUrl(e.target.value); setError(null); }}
-                placeholder="Paste a TikTok, Instagram or YouTube recipe link"
+                placeholder="Paste a recipe, mukbang or food review link"
                 className="flex-1 min-w-0 bg-transparent outline-none text-[15px] py-3 placeholder:text-muted/70"
                 aria-label="Recipe video link"
               />
@@ -141,9 +150,12 @@ export default function Landing() {
       </header>
 
       <div ref={stage} className="scroll-mt-20">
-        {phase !== "idle" && (phase === "processing" || match) && (
+        {phase === "notfood" && notFood && (
+          <section className="max-w-6xl mx-auto px-6 py-16"><NotFoodCard nf={notFood} onTry={(r) => { setNotFood(null); tryOne(r); }} onReset={reset} /></section>
+        )}
+        {(phase === "processing" || (phase === "book" && match)) && (
           <section className="max-w-6xl mx-auto px-6 py-16">
-            {phase === "processing" ? <Processing m={match} /> : <Book key={match!.r.slug + match!.v.url} m={match!} onReset={reset} />}
+            {phase === "processing" ? <Processing m={match} /> : match!.food ? <FoodBook key={match!.r.slug} m={match!} onReset={reset} /> : <Book key={match!.r.slug + match!.v.url} m={match!} onReset={reset} />}
           </section>
         )}
       </div>
@@ -268,7 +280,7 @@ function Marquee({ onPick }: { onPick: (r: Recipe, v: Video) => void }) {
   );
 }
 
-const STEPS = ["Fetching the reel from Oriane", "Reading the creator's caption", "Pulling ingredients from the transcript", "Counting other creators who made it", "Binding it into your cookbook"].filter((x) => x !== "Reading the creator's caption");
+const STEPS = ["Fetching the reel from Oriane", "Reading the creator's caption", "Pulling ingredients from the transcript", "Counting other creators who made it", "Writing it into your cookbook"].filter((x) => x !== "Reading the creator's caption");
 
 function Processing({ m }: { m: Match | null }) {
   const [i, setI] = useState(0);
@@ -325,27 +337,7 @@ function Book({ m, onReset }: { m: Match; onReset: () => void }) {
 
   const LeftPage = (
     <div className="page-left h-full p-8 lg:p-10 flex flex-col">
-      <div className="flex items-center gap-2"><span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-muted">Your reel</span>{live && <span className="text-[10px] font-semibold bg-basil text-white rounded-full px-2 py-0.5">Live from Oriane</span>}</div>
-      <div className="mt-4 flex gap-5">
-        <a href={v.url} target="_blank" rel="noreferrer" className="relative w-[120px] shrink-0 aspect-[9/16] rounded-xl overflow-hidden bg-line group">
-          <Img src={v.thumb} className="absolute inset-0 w-full h-full" />
-          <div className="absolute inset-0 ring-1 ring-inset ring-black/10 rounded-xl group-hover:bg-black/10 transition" />
-          <span aria-hidden className="absolute bottom-1.5 right-1.5 w-7 h-7 rounded-full bg-white/95 shadow flex items-center justify-center text-ink text-[10px]">▶</span>
-        </a>
-        <div className="min-w-0">
-          <div className="flex items-center gap-2">
-            <Img src={v.avatar} className="w-9 h-9 rounded-full" />
-            <div className="min-w-0"><div className="font-semibold truncate">{v.name}</div><div className="text-xs text-muted">@{v.handle}</div></div>
-          </div>
-          <div className="mt-3"><Pill p={v.platform} /></div>
-          <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-1 text-sm">
-            <dt className="text-muted">Views</dt><dd className="font-semibold">{fmt(v.views)}</dd>
-            <dt className="text-muted">Likes</dt><dd className="font-semibold">{fmt(v.likes)}</dd>
-            <dt className="text-muted">Posted</dt><dd className="font-semibold">{fmtDate(v.publishedAt)}</dd>
-          </dl>
-          <a href={v.url} target="_blank" rel="noreferrer" className="mt-3 inline-block text-sm text-tomato font-medium underline underline-offset-4">Watch on {platformName(v.platform)}</a>
-        </div>
-      </div>
+      <ReelInfo v={v} live={live} />
 
       <div className="mt-auto pt-6">
         <div className="rounded-2xl bg-ink text-cream p-5">
@@ -443,31 +435,179 @@ function Book({ m, onReset }: { m: Match; onReset: () => void }) {
     </div>
   );
 
+  return <BookFrame open={open} flipped={flipped} kicker="My cookbook" title={r.title} sub={`from @${r.source.handle}`} pages={[LeftPage, Ingredients, Method, Next]} />;
+}
+
+function BookFrame({ open, flipped, kicker, title, sub, pages }: { open: boolean; flipped: boolean; kicker: string; title: string; sub: string; pages: React.ReactNode[] }) {
+  const [left, front, back, under] = pages;
   return (
     <div>
       <div className="hidden md:block book-stage">
         <div className={`book ${open ? "is-open" : ""} ${flipped ? "leaf-flipped" : ""}`}>
           <div className="book-base" />
-          <div className="sheet sheet-under">{Next}</div>
+          <div className="sheet sheet-under">{under}</div>
           <div className={`sheet leaf ${flipped ? "is-flipped" : ""}`}>
-            <div className="face face-front">{Ingredients}</div>
-            <div className="face face-back">{Method}</div>
+            <div className="face face-front">{front}</div>
+            <div className="face face-back">{back}</div>
           </div>
           <div className="sheet cover">
             <div className="face face-front cover-front">
               <div className="h-full flex flex-col items-center justify-center text-center px-10">
-                <div className="text-[11px] tracking-[0.35em] uppercase text-butter/90">My cookbook</div>
+                <div className="text-[11px] tracking-[0.35em] uppercase text-butter/90">{kicker}</div>
                 <div className="w-12 h-px bg-butter/60 my-5" />
-                <div className="font-serif text-4xl text-cream leading-tight">{r.title}</div>
-                <div className="mt-4 text-sm text-cream/70">from @{r.source.handle}</div>
+                <div className="font-serif text-4xl text-cream leading-tight">{title}</div>
+                <div className="mt-4 text-sm text-cream/70">{sub}</div>
               </div>
             </div>
-            <div className="face face-back">{LeftPage}</div>
+            <div className="face face-back">{left}</div>
           </div>
         </div>
       </div>
       <div className="md:hidden space-y-4 rise">
-        {[LeftPage, Ingredients, Method, Next].map((p, k) => <div key={k} className="bg-[#FFFDF8] border border-line rounded-3xl">{p}</div>)}
+        {pages.map((p, k) => <div key={k} className="bg-[#FFFDF8] border border-line rounded-3xl">{p}</div>)}
+      </div>
+    </div>
+  );
+}
+
+function ReelInfo({ v, live }: { v: Video; live?: string }) {
+  return (
+    <>
+      <div className="flex items-center gap-2"><span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-muted">Your reel</span>{live && <span className="text-[10px] font-semibold bg-basil text-white rounded-full px-2 py-0.5">Live from Oriane</span>}</div>
+      <div className="mt-4 flex gap-5">
+        <a href={v.url} target="_blank" rel="noreferrer" aria-label={`Watch @${v.handle} on ${platformName(v.platform)}`} className="relative w-[110px] shrink-0 aspect-[9/16] rounded-xl overflow-hidden bg-line group">
+          <Img src={v.thumb} className="absolute inset-0 w-full h-full" />
+          <div className="absolute inset-0 ring-1 ring-inset ring-black/10 rounded-xl group-hover:bg-black/10 transition" />
+          <span aria-hidden className="absolute bottom-1.5 right-1.5 w-7 h-7 rounded-full bg-white/95 shadow flex items-center justify-center text-ink text-[10px]">▶</span>
+        </a>
+        <div className="min-w-0">
+          <div className="flex items-center gap-2">
+            <Img src={v.avatar} className="w-9 h-9 rounded-full" />
+            <div className="min-w-0"><div className="font-semibold truncate">{v.name}</div><div className="text-xs text-muted">@{v.handle}</div></div>
+          </div>
+          <div className="mt-3"><Pill p={v.platform} /></div>
+          <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-1 text-sm">
+            <dt className="text-muted">Views</dt><dd className="font-semibold">{fmt(v.views)}</dd>
+            <dt className="text-muted">Likes</dt><dd className="font-semibold">{fmt(v.likes)}</dd>
+            <dt className="text-muted">Posted</dt><dd className="font-semibold">{fmtDate(v.publishedAt)}</dd>
+          </dl>
+          <a href={v.url} target="_blank" rel="noreferrer" className="mt-3 inline-block text-sm text-tomato font-medium underline underline-offset-4">Watch on {platformName(v.platform)}</a>
+        </div>
+      </div>
+    </>
+  );
+}
+
+function FoodBook({ m, onReset }: { m: Match; onReset: () => void }) {
+  const { r, v, live } = m;
+  const f = m.food!;
+  const [open, setOpen] = useState(false);
+  const [flipped, setFlipped] = useState(false);
+  useEffect(() => { const t = setTimeout(() => setOpen(true), 700); return () => clearTimeout(t); }, []);
+  const by = f.recipeBy;
+
+  const Left = (
+    <div className="page-left h-full p-8 lg:p-10 flex flex-col">
+      <ReelInfo v={v} live={live} />
+      <div className="mt-auto pt-6">
+        <div className="rounded-2xl bg-ink text-cream p-5">
+          <div className="flex items-center justify-between gap-3">
+            <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-butter">Why it's special</span>
+            <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-butter text-ink">{proofTier(r.proof.videos).label}</span>
+          </div>
+          <ul className="mt-3 space-y-2 text-sm text-cream/85">
+            {f.why.map((w) => <li key={w} className="flex gap-2"><span className="text-butter">✦</span><span>{w}</span></li>)}
+          </ul>
+        </div>
+      </div>
+    </div>
+  );
+
+  const Where = (
+    <div className="page-right h-full p-8 lg:p-10 flex flex-col">
+      <div className="text-[11px] font-semibold uppercase tracking-[0.2em] text-tomato">Spotted in your feed</div>
+      <h3 className="font-serif text-4xl leading-tight mt-2">{r.title}</h3>
+      <div className="mt-2 text-sm text-muted">No recipe in this video, so we found where to eat it and who wrote down how to make it.</div>
+      <div className="mt-5 flex items-baseline justify-between"><h4 className="font-semibold">Where to get it in Dubai</h4><span className="text-xs text-muted">{fmt(f.dubaiVideos)} geotagged videos</span></div>
+      <ul className="mt-2 divide-y divide-dashed divide-line overflow-y-auto no-scrollbar">
+        {f.spots.map((s) => (
+          <li key={s.name} className="py-2.5 flex gap-3 items-center">
+            <a href={s.video.url} target="_blank" rel="noreferrer" className="relative w-12 h-16 shrink-0 rounded-lg overflow-hidden bg-line"><Img src={s.video.thumb} className="absolute inset-0 w-full h-full" /></a>
+            <div className="min-w-0 flex-1">
+              <div className="font-semibold truncate">{s.name}</div>
+              <div className="text-xs text-muted truncate">{s.area} · <Pill p={s.video.platform} small /> @{s.video.handle} · {fmt(s.video.views)} views · {fmtDate(s.video.publishedAt)}</div>
+            </div>
+            <a href={s.maps} target="_blank" rel="noreferrer" className="shrink-0 text-xs font-medium border border-line rounded-full px-3 py-1 hover:border-ink">Map</a>
+          </li>
+        ))}
+        {f.spots.length === 0 && (
+          <li className="py-3 text-sm text-muted">No geotagged Dubai videos for this dish yet. <a className="text-tomato underline underline-offset-4" target="_blank" rel="noreferrer" href={`https://www.google.com/maps/search/${encodeURIComponent(r.title + " Dubai")}`}>Search the map</a></li>
+        )}
+      </ul>
+      <button onClick={() => setFlipped(true)} className="mt-auto self-end hidden md:inline-flex items-center gap-2 bg-ink text-cream font-medium px-5 py-2.5 rounded-full hover:bg-black">Turn the page: make it at home <Arrow /></button>
+    </div>
+  );
+
+  const Home = (
+    <div className="page-left h-full p-8 lg:p-10 flex flex-col">
+      <div className="text-[11px] font-semibold uppercase tracking-[0.2em] text-muted">Make it at home</div>
+      {by ? (
+        <>
+          <div className="mt-3 flex items-center gap-3">
+            <Img src={by.avatar} className="w-9 h-9 rounded-full" />
+            <div className="min-w-0 text-sm"><div className="font-semibold">Recipe by @{by.handle}</div><div className="text-xs text-muted"><Pill p={by.platform} small /> {fmt(by.views)} views · {fmtDate(by.publishedAt)} · <a href={by.url} target="_blank" rel="noreferrer" className="text-tomato underline">watch</a></div></div>
+          </div>
+          <h4 className="mt-5 font-semibold">Ingredients</h4>
+          <ul className="mt-2 grid grid-cols-1 lg:grid-cols-2 gap-x-6 overflow-y-auto no-scrollbar">
+            {r.ingredients.map((g) => (
+              <li key={g.item} className="flex items-center gap-3 py-1.5 border-b border-dashed border-line text-sm"><span>{g.item}</span><span className="ml-auto text-muted whitespace-nowrap">{g.qty}</span></li>
+            ))}
+          </ul>
+        </>
+      ) : (
+        <p className="mt-4 text-muted">No creator has written down a recipe for this one yet. Watch the spots on the right and taste it first.</p>
+      )}
+      <button onClick={() => setFlipped(false)} className="mt-auto self-start hidden md:block text-sm text-muted hover:text-ink">← Back to where to eat it</button>
+    </div>
+  );
+
+  const Method = (
+    <div className="page-right h-full p-8 lg:p-10 flex flex-col">
+      <div className="text-[11px] font-semibold uppercase tracking-[0.2em] text-tomato">Method</div>
+      <ol className="mt-4 space-y-3 overflow-y-auto no-scrollbar">
+        {r.steps.slice(0, 7).map((s, k) => (
+          <li key={k} className="flex gap-4"><span className="font-serif text-2xl text-tomato/80 leading-none w-7 shrink-0">{String(k + 1).padStart(2, "0")}</span><p className="leading-relaxed text-sm">{s}</p></li>
+        ))}
+      </ol>
+      {r.steps.length === 0 && <p className="mt-4 text-muted">{by ? <>The steps are in <a href={by.url} target="_blank" rel="noreferrer" className="text-tomato underline underline-offset-4">@{by.handle}'s video</a>.</> : "Steps will appear here once a creator posts them."}</p>}
+      <div className="mt-auto flex items-center justify-between gap-3 pt-4">
+        {f.curatedSlug ? <a href={`/app#open=${f.curatedSlug}`} className="inline-flex items-center gap-2 bg-tomato text-white font-semibold px-4 py-2.5 rounded-xl hover:brightness-95">Add to my week <Arrow /></a> : <span />}
+        <button onClick={onReset} className="text-sm text-muted hover:text-ink">Convert another reel →</button>
+      </div>
+    </div>
+  );
+
+  return <BookFrame open={open} flipped={flipped} kicker="Spotted in your feed" title={r.title} sub={`from @${v.handle}`} pages={[Left, Where, Home, Method]} />;
+}
+
+function NotFoodCard({ nf, onTry, onReset }: { nf: NotFood; onTry: (r: Recipe) => void; onReset: () => void }) {
+  const v = nf.video;
+  return (
+    <div className="max-w-3xl mx-auto bg-white border border-line rounded-3xl p-6 md:p-8 grid md:grid-cols-[auto_1fr] gap-8 items-center rise">
+      <a href={v.url} target="_blank" rel="noreferrer" className="relative w-[150px] mx-auto aspect-[9/16] rounded-2xl overflow-hidden bg-line">
+        <Img src={v.thumb} className="absolute inset-0 w-full h-full grayscale-[60%]" />
+        <div className="absolute top-2 left-2"><Pill p={v.platform} small /></div>
+      </a>
+      <div>
+        <div className="text-[11px] font-semibold uppercase tracking-[0.2em] text-tomato">Not a food video</div>
+        <h3 className="font-serif text-3xl md:text-4xl mt-2">This reel isn't about food.</h3>
+        <p className="mt-3 text-muted">We checked the caption, hashtags and transcript of @{v.handle}'s video ({fmt(v.views)} views · {fmtDate(v.publishedAt)}) and didn't find a dish. We only turn food videos into recipes, so we won't make one up.</p>
+        {nf.tags.length > 0 && <div className="mt-3 flex flex-wrap gap-1.5">{nf.tags.map((t) => <span key={t} className="text-xs bg-cream border border-line rounded-full px-2 py-0.5 text-muted">{t}</span>)}</div>}
+        <div className="mt-5 text-sm text-muted">Try a food reel instead:</div>
+        <div className="mt-2 flex flex-wrap gap-2">
+          {TRY.map((r) => <button key={r.slug} onClick={() => onTry(r)} className="text-sm bg-cream border border-line rounded-full px-3 py-1 hover:border-ink">{r.title}</button>)}
+          <button onClick={onReset} className="text-sm text-muted underline px-2">Paste another link</button>
+        </div>
       </div>
     </div>
   );

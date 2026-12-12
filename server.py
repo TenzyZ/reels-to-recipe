@@ -150,18 +150,33 @@ def parse_recipe(text):
     return uniq[:18], steps[:10]
 
 STOP = set("a an the and or with my our your this that these to of for in on is it i you we so best easiest easy quick recipe recipes how make making made viral homemade simple perfect ultimate healthy delicious these those some i’m i'm im today today’s today's preparing cooking trying try".split())
-DISH = set("tenders nuggets parmesan biryani thighs drumsticks potatoes potato chicken pasta salad soup cake cookies cookie tacos taco bowl curry bread pizza burger burgers sandwich noodles rice wings pie brownies brownie muffins oats eggs steak salmon wrap wraps dip sauce stew chili lasagna risotto pancakes waffles toast smoothie cheesecake fries ramen dumplings sushi bites bars cupcakes tart quiche omelette shakshuka hummus falafel kebab biryani tikka masala gnocchi meatballs casserole flatbread focaccia croissant donuts granola parfait chocolate shrimp tofu beef pork lamb fish cod tuna".split())
+DISH = set("tenders nuggets parmesan biryani thighs drumsticks potatoes potato chicken pasta salad soup cake cookies cookie tacos taco bowl curry bread pizza burger burgers sandwich noodles rice wings pie brownies brownie muffins oats eggs steak salmon wrap wraps dip sauce stew chili lasagna risotto pancakes waffles toast smoothie cheesecake fries ramen dumplings sushi bites bars cupcakes tart quiche omelette shakshuka hummus falafel kebab biryani tikka masala gnocchi meatballs casserole flatbread focaccia croissant donuts granola parfait chocolate shrimp tofu beef pork lamb fish cod tuna dessert desserts burrito burritos matcha kunafa kanafa knafeh shawarma tteokbokki gelato crepe crepes mandi machboos luqaimat karak latte donut pastry pastries cheeseburger hotdog brisket bbq ribs dosa paratha".split())
+FOOD = DISH | set("mukbang food foodie foodies foodtok foodreview eat eating eats ate tasting taste restaurant cafe brunch dinner lunch breakfast delicious yummy menu chef cooking cook recipe snack snacks drink coffee tea bakery dessert asmr spicy tasty".split())
+EMOJI_DISH = {"🌯": "burrito", "🍔": "burger", "🍕": "pizza", "🍣": "sushi", "🍜": "ramen", "🌮": "tacos", "🍩": "donut", "🍦": "ice cream", "🍰": "cake", "🍫": "chocolate", "🍵": "matcha", "🥐": "croissant", "🍗": "fried chicken", "🥙": "shawarma", "🍝": "pasta", "🥞": "pancakes", "🍪": "cookies", "🧁": "cupcakes"}
+
 def title_of(c):
     raw = c.get("title") or c.get("caption") or ""
     raw = re.sub(r"Replying to @\S+|@\S+|#\S+|https?://\S+", " ", raw)
     for seg in re.split(r"[.!?,;:\n|]|[\U0001F000-\U0001FFFF\u2600-\u27BF]", raw[:400]):
         words = re.findall(r"[A-Za-z][A-Za-z'’-]*", seg)
-        if 2 <= len(words) <= 6 and any(w.lower() in DISH for w in words) and words[0].lower() not in STOP:
+        if any(w.lower() in DISH for w in words):
+            while words and words[0].lower() in STOP | {"mukbang", "asmr", "pov", "trying", "tried"}:
+                words = words[1:]
+            while words and words[-1].lower() not in DISH:
+                words = words[:-1]
+        if 2 <= len(words) <= 6 and any(w.lower() in DISH for w in words):
             dish = [w for w in words if w.lower() in DISH]
             return string.capwords(" ".join(words)), " ".join(words[-2:]).lower() if words[-1].lower() in DISH else " ".join(dish[-2:]).lower()
         found = dish_in(words)
         if found:
             return found
+    tags = [h.lstrip("#").lower() for h in c.get("hashtags") or []]
+    for t in tags:
+        if t in DISH:
+            return string.capwords(t), t
+    for emo, dish in EMOJI_DISH.items():
+        if emo in (c.get("caption") or ""):
+            return string.capwords(dish), dish
     first = re.split(r"[\n.!?|:]|Ingredients", raw, maxsplit=1)[0]
     fw = re.findall(r"[A-Za-z][A-Za-z'’-]*", first)
     core = [w for w in fw if w.lower() not in STOP]
@@ -189,6 +204,56 @@ def proof_for(query):
     sample = [to_video(c) for c in d["data"]["results"]]
     return {"query": query, "videos": total, "totalViews": agg.get("totalViewsCount") or 0, "avgViews": agg.get("averageViewsCount") or 0, "avgEngagement": None}, sample
 
+CURATED_IDS = {v["url"].rstrip("/").split("/")[-1]: r["slug"] for r in RECIPES for v in [r["source"], *r["alsoMadeBy"]]}
+GENERIC_PLACES = {"dubai", "dubai, united arab emirates", "united arab emirates", "uae", "emirates"}
+
+def search(filters, limit, projection="default"):
+    return oriane("search_contents", {"operator": "and", "projection": projection, "limit": limit, "sort": [{"by": "viewsCount"}], "filters": filters})
+
+def dubai_spots(query):
+    cands = [query] + [w for w in query.split() if w in DISH and w != query]
+    best, total = None, -1
+    for q in cands:
+        d = search({"format": {"includes": ["video"]}, "caption": {"includesExactly": {"values": [q]}}, "locationCity": {"includesExactly": {"values": ["Dubai"]}}}, 10)
+        n = d["metadata"]["pagination"]["totalCount"]
+        if n > total:
+            best, total = d, n
+        if n >= 5:
+            break
+    d = best
+    spots, seen = [], set()
+    for c in d["data"]["results"]:
+        loc = (c.get("locationName") or "").strip()
+        venue = next((m["profileHandle"] for m in c.get("mentions") or [] if m.get("profileHandle")), None)
+        name = "@" + venue if venue else (loc if loc.lower() not in GENERIC_PLACES else None)
+        if not name or name.lower() in seen:
+            continue
+        seen.add(name.lower())
+        area = loc if loc and loc.lower() not in GENERIC_PLACES and loc != name else "Dubai"
+        quote = re.split(r"(?<=[.!?])\s|\n", re.sub(r"#\S+", "", c.get("caption") or "").strip())[0]
+        quote = quote if len(quote) <= 140 else quote[:137].rsplit(" ", 1)[0] + "…"
+        spots.append({"name": name, "venueUrl": f"https://www.instagram.com/{venue}/" if venue else None, "area": area,
+                      "maps": "https://www.google.com/maps/search/" + urllib.parse.quote(f"{venue or loc} {area} Dubai"), "quote": quote, "video": to_video(c)})
+    return spots[:4], total
+
+def borrow_recipe(query, skip_pid):
+    for q in [query] + [w for w in query.split() if w in DISH and w != query]:
+        found = borrow_one(q, skip_pid)
+        if found[2]:
+            return found
+    return [], [], None
+
+def borrow_one(query, skip_pid):
+    d = search({"format": {"includes": ["video"]}, "caption": {"includesExactly": {"values": [query, "ingredients"], "operator": "and"}}}, 5, "full")
+    for c in d["data"]["results"]:
+        if c.get("platformId") == skip_pid:
+            continue
+        media = (c.get("media") or [{}])[0]
+        ing, steps = parse_recipe("\n".join(filter(None, [c.get("caption"), txt(media.get("transcript"))])))
+        if len(ing) >= 3:
+            return ing, steps, to_video(c)
+    return [], [], None
+
 def lookup(url):
     platform, pid = parse_url(url)
     if not platform:
@@ -199,32 +264,83 @@ def lookup(url):
     c, how = fetch_content(platform, pid)
     if not c:
         return 404, {"error": "Oriane couldn't find that video. It may be private or deleted."}
-    video = to_video(c)
-    media = (c.get("media") or [{}])[0]
-    text = "\n".join(filter(None, [c.get("title"), c.get("caption"), media.get("transcript"), " ".join(c.get("hashtags") or [])]))
-    low = re.sub(r"[#_-]", " ", text.lower())
-    for r in RECIPES:
-        if all(w in low for w in r["proof"]["query"].split()):
-            out = {"source": how, "video": video, "slug": r["slug"]}
-            CACHE[key] = out
-            return 200, out
-    ingredients, steps = parse_recipe("\n".join(filter(None, [c.get("caption"), media.get("transcript")])))
-    title, query = title_of(c)
-    proof, sample = proof_for(query)
-    if proof["videos"] < 2 and query.count(" "):
-        proof, sample = proof_for(query.split(" ", 1)[1])
-    serves = re.search(r"serves\s*(\d+)", low)
-    recipe = {
-        "slug": "live-" + pid, "title": title, "meal": "From your reel", "mins": 0, "serves": int(serves.group(1)) if serves else 0,
-        "tags": [h.lstrip("#") for h in (c.get("hashtags") or [])][:3], "ingredients": ingredients, "steps": steps,
-        "caption": (c.get("caption") or "")[:600], "source": video, "proof": proof,
-        "alsoMadeBy": [v for v in sample if not v["url"].endswith(pid) and not v["url"].endswith(pid + "/")][:3],
-    }
-    out = {"source": how, "video": video, "recipe": recipe}
+    out = analyse(c, how, pid)
     if len(CACHE) > 500:
         CACHE.clear()
     CACHE[key] = out
     return 200, out
+
+def txt(x):
+    if isinstance(x, list):
+        return " ".join(txt(i) for i in x)
+    if isinstance(x, dict):
+        return txt(x.get("text") or "")
+    return x or ""
+
+def analyse(c, how, pid):
+    video = to_video(c)
+    media = (c.get("media") or [{}])[0]
+    transcript = txt(media.get("transcript"))
+    text = "\n".join(filter(None, [c.get("title"), c.get("caption"), transcript, txt(media.get("onScreenText")), " ".join(c.get("hashtags") or [])]))
+    low = " " + " ".join(re.findall(r"[a-z0-9]+", text.lower())) + " "
+    if pid in CURATED_IDS:
+        return {"kind": "recipe", "source": how, "video": video, "slug": CURATED_IDS[pid]}
+    ingredients, steps = parse_recipe("\n".join(filter(None, [c.get("caption"), transcript])))
+    cap_low = (c.get("caption") or "").lower()
+    wrote_recipe = "ingredient" in cap_low or "recipe" in cap_low
+    is_recipe = len(steps) >= 2 or (len(ingredients) >= 3 and wrote_recipe)
+    if re.search(r"mukbang|asmr|food review|taste test", low) and "ingredient" not in cap_low:
+        is_recipe = False
+    curated = next((r for r in RECIPES if f" {r['proof']['query']} " in low or f" {r['title'].lower()} " in low), None)
+    if curated and is_recipe:
+        return {"kind": "recipe", "source": how, "video": video, "slug": curated["slug"]}
+    words = re.findall(r"[a-z]+", low)
+    food_hits = sum(1 for w in words if w in FOOD)
+    title, query = title_of(c)
+    has_dish = curated is not None or any(w in DISH for w in words)
+    if not has_dish and food_hits < 2:
+        tags = [h for h in (c.get("hashtags") or [])][:5]
+        return {"kind": "notfood", "source": how, "video": video, "tags": tags, "caption": (c.get("caption") or "")[:200]}
+    proof, sample = proof_for(query)
+    if proof["videos"] < 2 and query.count(" "):
+        proof, sample = proof_for(query.split(" ", 1)[1])
+    also = [v for v in sample if pid not in v["url"]][:3]
+    if is_recipe:
+        serves = re.search(r"serves\s*(\d+)", low)
+        recipe = {
+            "slug": "live-" + pid, "title": title, "meal": "From your reel", "mins": 0, "serves": int(serves.group(1)) if serves else 0,
+            "tags": [h.lstrip("#") for h in (c.get("hashtags") or [])][:3], "ingredients": ingredients, "steps": steps,
+            "caption": (c.get("caption") or "")[:600], "source": video, "proof": proof, "alsoMadeBy": also,
+        }
+        return {"kind": "recipe", "source": how, "video": video, "recipe": recipe}
+    spots, dubai_total = dubai_spots(proof["query"] or query)
+    if curated:
+        b_ing, b_steps, b_src = curated["ingredients"], curated["steps"], curated["source"]
+    else:
+        b_ing, b_steps, b_src = borrow_recipe(proof["query"] or query, pid)
+    why = []
+    if proof["videos"]:
+        why.append(f"{proof['videos']:,} videos about {proof['query']} across TikTok, Instagram and YouTube, watched {human(proof['totalViews'])} times.")
+    if c.get("viewsRatePerFollowers") and c["viewsRatePerFollowers"] > 150:
+        why.append(f"This reel reached {c['viewsRatePerFollowers'] / 100:.0f}× more people than @{video['handle']} has followers.")
+    elif c.get("engagementRatePerViews"):
+        why.append(f"{c['engagementRatePerViews']:.1f}% of viewers liked, commented or shared this reel.")
+    if dubai_total:
+        why.append(f"{dubai_total:,} geotagged videos show people eating it in Dubai.")
+    if spots and spots[0]["quote"]:
+        why.append(f"\u201c{spots[0]['quote']}\u201d \u2014 @{spots[0]['video']['handle']}")
+    recipe = {
+        "slug": "food-" + pid, "title": title, "meal": "Spotted in your feed", "mins": 0, "serves": 0, "tags": [],
+        "ingredients": b_ing, "steps": b_steps, "caption": (c.get("caption") or "")[:600], "source": video, "proof": proof, "alsoMadeBy": also,
+    }
+    food = {"why": why, "spots": spots, "dubaiVideos": dubai_total, "recipeBy": b_src, "curatedSlug": curated["slug"] if curated else None}
+    return {"kind": "food", "source": how, "video": video, "recipe": recipe, "food": food}
+
+def human(n):
+    for div, suf in ((1e9, "B"), (1e6, "M"), (1e3, "K")):
+        if n >= div:
+            return f"{n / div:.1f}".rstrip("0").rstrip(".") + suf
+    return str(int(n))
 
 class Handler(SimpleHTTPRequestHandler):
     def __init__(self, *a, **kw):
