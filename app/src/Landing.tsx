@@ -575,7 +575,7 @@ function FoodBook({ m, onReset }: { m: Match; onReset: () => void }) {
     <div className="page-right h-full p-8 lg:p-10 flex flex-col">
       <div className="text-[11px] font-semibold uppercase tracking-[0.2em] text-tomato">Method</div>
       <ol className="mt-4 space-y-3 overflow-y-auto no-scrollbar">
-        {r.steps.slice(0, 7).map((s, k) => (
+        {r.steps.map((s, k) => (
           <li key={k} className="flex gap-4"><span className="font-serif text-2xl text-tomato/80 leading-none w-7 shrink-0">{String(k + 1).padStart(2, "0")}</span><p className="leading-relaxed text-sm">{s}</p></li>
         ))}
       </ol>
