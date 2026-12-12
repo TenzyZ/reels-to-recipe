@@ -75,7 +75,7 @@ def fetch_content(platform, pid):
     res = d["data"]["results"]
     return (res[0], "live") if res else (None, None)
 
-QTY = re.compile(r"^((?:[\d½¼¾⅓⅔⅛]+(?:[.,/\-–]\d+)?\s*)+(?:g|kg|ml|l|cups?|tbsp|tsp|tablespoons?|teaspoons?|oz|lbs?|cloves?|handfuls?|pinch|cans?|slices?|large|medium|small)?\.?)\s+(.+)$", re.I)
+QTY = re.compile(r"^((?:[\d½¼¾⅓⅔⅛]+(?:[.,/\-–]\d+)?\s*)+(?:g|kg|ml|l|cups?|tbsp|tbs|tsp|tablespoons?|teaspoons?|oz|lbs?|cloves?|handfuls?|pinch|cans?|slices?|large|medium|small)?\.?)\s+(.+)$", re.I)
 AISLES = [
     ("Meat & fish", "chicken beef pork salmon tuna shrimp prawn lamb turkey bacon sausage mince steak fish cod"),
     ("Dairy & eggs", "cream milk cheese parmesan butter yogurt yoghurt egg eggs feta mozzarella cheddar ricotta"),
@@ -90,11 +90,20 @@ def aisle(item):
             return name
     return "Pantry"
 
-INLINE = re.compile(r"(?<![\w/.])(\d+(?:\.\d+)?(?:\s\d/\d|/\d+)?|[½¼¾⅓⅔])\s*(lbs?|cups?|tbsp|tsp|tablespoons?|teaspoons?|g|kg|ml|l|oz|cloves?|cans?|pinch|large|medium|small)?\.?\s+(?=[A-Za-z])", re.I)
+INLINE = re.compile(r"(?<![\w/.])(\d+(?:\.\d+)?(?:\s\d/\d|/\d+)?|[½¼¾⅓⅔])\s*(lbs?|cups?|tbsp|tbs|tsp|tablespoons?|teaspoons?|g|kg|ml|l|oz|cloves?|cans?|pinch|large|medium|small)?\.?\s+(?=[A-Za-z])", re.I)
 KEYWORDS = set(" ".join(k for _, k in AISLES).split())
 
+BAD_ITEM = re.compile(r"\d|degree|°|production|quantity|minute|hour|open|address|street|@|#|https?|www|\bfor\b.*\bto\b|\badd\b|\bchop|\bmix\b|\bbake\b|\bheat\b|\bstir\b")
+
+def foodish(item):
+    words = set(re.findall(r"[a-z]+", item.lower()))
+    return bool(words & (KEYWORDS | PANTRY | DISH))
+
+def good_item(item):
+    return 2 <= len(item) <= 50 and len(item.split()) <= 5 and not BAD_ITEM.search(item.lower())
+
 def clean_item(item):
-    item = re.split(r"\s\(", item)[0]
+    item = re.split(r"\s\(|[\U0001F000-\U0001FFFF\u2600-\u27BF]|\.\s", item)[0].strip(" *)")
     item = re.split(r"\s[A-Z][A-Za-z &'’-]+:", " " + item)[0].strip()
     parts = [x.strip(" .") for x in item.split(",") if x.strip(" .")]
     if len(parts) > 1:
@@ -143,6 +152,7 @@ def parse_recipe(text):
             ingredients.append({"qty": qty, "item": item[:1].upper() + item[1:60], "aisle": aisle(item)})
     if len(ingredients) < 3:
         ingredients = inline_ingredients(head)
+    ingredients = [g for g in ingredients if good_item(g["item"])]
     seen, uniq = set(), []
     for g in ingredients:
         if g["item"].lower() not in seen:
@@ -205,7 +215,9 @@ def proof_for(query):
     return {"query": query, "videos": total, "totalViews": agg.get("totalViewsCount") or 0, "avgViews": agg.get("averageViewsCount") or 0, "avgEngagement": None}, sample
 
 CURATED_IDS = {v["url"].rstrip("/").split("/")[-1]: r["slug"] for r in RECIPES for v in [r["source"], *r["alsoMadeBy"]]}
-GENERIC_PLACES = {"dubai", "dubai, united arab emirates", "united arab emirates", "uae", "emirates"}
+GENERIC_PLACES = {"dubai", "dubai, united arab emirates", "united arab emirates", "uae", "emirates", "burj khalifa", "united arab emirates pavilion", "expo city dubai"}
+VENUE = re.compile(r"uae|dxb|dubai|\.ae$|_ae$|ae$|caf|kitchen|bak|restaurant|burger|sweet|eat|food|bar|grill|house|coffee|lounge|taco|sushi|pizza|kunafa|kanafa|chocolate|dessert|cream|bites|brew|tea|matcha|mexican|diner|bistro|patisserie|donut|krispy|dunkin|laban")
+PANTRY = set("flour sugar salt oil water honey vanilla powder baking soda yeast cocoa matcha syrup vinegar soy sesame cornstarch starch cinnamon cumin paprika oregano basil thyme rosemary nutmeg pepper juice zest jam nuts pistachio pistachios almond almonds walnut hazelnut peanut tortilla tortillas beans rice pasta noodles bread buns cheese sauce mayo mayonnaise ketchup mustard salsa kataifi phyllo ghee chocolate chips lettuce corn".split())
 
 def search(filters, limit, projection="default"):
     return oriane("search_contents", {"operator": "and", "projection": projection, "limit": limit, "sort": [{"by": "viewsCount"}], "filters": filters})
@@ -224,7 +236,7 @@ def dubai_spots(query):
     spots, seen = [], set()
     for c in d["data"]["results"]:
         loc = (c.get("locationName") or "").strip()
-        venue = next((m["profileHandle"] for m in c.get("mentions") or [] if m.get("profileHandle")), None)
+        venue = next((m["profileHandle"] for m in c.get("mentions") or [] if m.get("profileHandle") and VENUE.search(m["profileHandle"].lower())), None)
         name = "@" + venue if venue else (loc if loc.lower() not in GENERIC_PLACES else None)
         if not name or name.lower() in seen:
             continue
@@ -250,8 +262,9 @@ def borrow_one(query, skip_pid):
             continue
         media = (c.get("media") or [{}])[0]
         ing, steps = parse_recipe("\n".join(filter(None, [c.get("caption"), txt(media.get("transcript"))])))
-        if len(ing) >= 3:
-            return ing, steps, to_video(c)
+        food = [g for g in ing if foodish(g["item"])]
+        if len(food) >= 3 and len(food) >= 0.6 * len(ing):
+            return food, steps, to_video(c)
     return [], [], None
 
 def lookup(url):
