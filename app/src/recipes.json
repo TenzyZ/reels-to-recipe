@@ -1,0 +1,1600 @@
+{
+ "fetchedAt": "2026-12-12",
+ "recipes": [
+  {
+   "slug": "cucumber-salad",
+   "title": "Creamy Tuna Cucumber Salad",
+   "meal": "Lunch",
+   "mins": 10,
+   "serves": 2,
+   "kcal": 621,
+   "protein": 82,
+   "tags": [
+    "High protein",
+    "No cook"
+   ],
+   "steps": [
+    "Thinly slice the cucumbers and julienne the red onion.",
+    "Whisk Greek yogurt, mayo, mustard, garlic, lemon juice, honey and salt into a creamy dressing. Add a splash of water if too thick.",
+    "Drain the tuna and add it to a big bowl with cucumber, corn, onion and dill.",
+    "Pour over the dressing, toss, and adjust salt and lemon to taste."
+   ],
+   "ingredients": [
+    {
+     "qty": "2 cans",
+     "item": "Tuna",
+     "aisle": "Meat & fish"
+    },
+    {
+     "qty": "2 large",
+     "item": "Cucumbers",
+     "aisle": "Produce"
+    },
+    {
+     "qty": "1 cup",
+     "item": "Corn",
+     "aisle": "Pantry"
+    },
+    {
+     "qty": "1/2",
+     "item": "Red onion, julienned",
+     "aisle": "Produce"
+    },
+    {
+     "qty": "2-3 tbsp",
+     "item": "Fresh dill",
+     "aisle": "Produce"
+    },
+    {
+     "qty": "1 cup",
+     "item": "Non-fat Greek yogurt",
+     "aisle": "Dairy & eggs"
+    },
+    {
+     "qty": "3 tbsp",
+     "item": "Light mayo",
+     "aisle": "Pantry"
+    },
+    {
+     "qty": "2 tbsp",
+     "item": "Yellow mustard",
+     "aisle": "Pantry"
+    },
+    {
+     "qty": "2 cloves",
+     "item": "Garlic, minced",
+     "aisle": "Produce"
+    },
+    {
+     "qty": "1",
+     "item": "Lemon, juiced",
+     "aisle": "Produce"
+    },
+    {
+     "qty": "2 tsp",
+     "item": "Honey",
+     "aisle": "Pantry"
+    }
+   ],
+   "source": {
+    "platform": "tiktok",
+    "handle": "ice.karimcooks",
+    "name": "Karim Cooks",
+    "avatar": "https://social-catalog-static.oriane.xyz/oriane-handles/tiktok/ice.karimcooks/pfp.webp",
+    "thumb": "https://social-catalog-static.oriane.xyz/oriane-contents/tiktok/7621341055455186190/thumbnail.webp",
+    "publishedAt": "2026-03-25T23:36:18.000Z",
+    "views": 13500000,
+    "likes": 647300,
+    "comments": 1733,
+    "followers": 5500159,
+    "verified": false,
+    "url": "https://www.tiktok.com/@ice.karimcooks/video/7621341055455186190",
+    "duration": 24
+   },
+   "proof": {
+    "query": "cucumber salad",
+    "videos": 3138,
+    "totalViews": 1303561487,
+    "avgViews": 415411.56373486295,
+    "avgEngagement": 5.879937172032528
+   },
+   "alsoMadeBy": [
+    {
+     "platform": "instagram",
+     "handle": "samueldonner",
+     "name": "Samuel Donner",
+     "avatar": "https://social-catalog-static.oriane.xyz/oriane-handles/instagram/samueldonner/pfp.webp",
+     "thumb": "https://social-catalog-static.oriane.xyz/oriane-contents/instagram/DdRz301zMi1/thumbnail.webp",
+     "publishedAt": "2026-09-14T19:03:14.000Z",
+     "views": 36438470,
+     "likes": 186996,
+     "url": "https://www.instagram.com/reel/DdRz301zMi1/"
+    },
+    {
+     "platform": "tiktok",
+     "handle": ".foodgotmewasted",
+     "name": ".foodgotmewasted",
+     "avatar": "https://social-catalog-static.oriane.xyz/oriane-handles/tiktok/.foodgotmewasted/pfp.webp",
+     "thumb": "https://social-catalog-static.oriane.xyz/oriane-contents/tiktok/7619419432384777502/thumbnail.webp",
+     "publishedAt": "2026-03-20T19:19:00.000Z",
+     "views": 30900000,
+     "likes": 429900,
+     "url": "https://www.tiktok.com/@.foodgotmewasted/video/7619419432384777502"
+    },
+    {
+     "platform": "instagram",
+     "handle": "lidlgb",
+     "name": "Lidl GB",
+     "avatar": "https://social-catalog-static.oriane.xyz/oriane-handles/instagram/lidlgb/pfp.webp",
+     "thumb": "https://social-catalog-static.oriane.xyz/oriane-contents/instagram/DakZANMtShM/thumbnail.webp",
+     "publishedAt": "2026-07-09T10:23:33.000Z",
+     "views": 17871779,
+     "likes": 7046,
+     "url": "https://www.instagram.com/reel/DakZANMtShM/"
+    },
+    {
+     "platform": "instagram",
+     "handle": "sandhyaaa_ganesan",
+     "name": "Sandhyaa | Skincare & Lifestyle",
+     "avatar": "https://social-catalog-static.oriane.xyz/oriane-handles/instagram/sandhyaaa_ganesan/pfp.webp",
+     "thumb": "https://social-catalog-static.oriane.xyz/oriane-contents/instagram/DXgrBoNExC6/thumbnail.webp",
+     "publishedAt": "2026-04-24T10:09:13.000Z",
+     "views": 13073092,
+     "likes": 8020,
+     "url": "https://www.instagram.com/reel/DXgrBoNExC6/"
+    },
+    {
+     "platform": "instagram",
+     "handle": "dr.vegan",
+     "name": "Ahmad Noori",
+     "avatar": "https://social-catalog-static.oriane.xyz/oriane-handles/instagram/dr.vegan/pfp.webp",
+     "thumb": "https://social-catalog-static.oriane.xyz/oriane-contents/instagram/DaBPAIqzF9_/thumbnail.webp",
+     "publishedAt": "2026-06-25T18:42:07.000Z",
+     "views": 12382746,
+     "likes": 329806,
+     "url": "https://www.instagram.com/reel/DaBPAIqzF9_/"
+    },
+    {
+     "platform": "tiktok",
+     "handle": "bettercheatmeals",
+     "name": "Better Cheat Meals \ud83c\uddf3\ud83c\uddff \ud83d\udcaa",
+     "avatar": "https://social-catalog-static.oriane.xyz/oriane-handles/tiktok/bettercheatmeals/pfp.webp",
+     "thumb": "https://social-catalog-static.oriane.xyz/oriane-contents/tiktok/7465801704454327560/thumbnail.webp",
+     "publishedAt": "2025-01-31T02:00:00.000Z",
+     "views": 6300000,
+     "likes": 165900,
+     "url": "https://www.tiktok.com/@bettercheatmeals/video/7465801704454327560"
+    }
+   ]
+  },
+  {
+   "slug": "marry-me-chicken",
+   "title": "Marry Me Chicken",
+   "meal": "Dinner",
+   "mins": 35,
+   "serves": 3,
+   "tags": [
+    "One pan",
+    "Creamy"
+   ],
+   "steps": [
+    "Season chicken with oregano, paprika, garlic, salt and pepper. Marinate 15-30 min.",
+    "Sear the chicken 3 min per side until golden, then set aside.",
+    "In the same pan, soften the shallot 2-3 min, add garlic for 30 sec, then deglaze with white wine for 1 min.",
+    "Stir in stock, cream, tomato paste, spices, Parmesan and sun-dried tomatoes. Simmer 4-5 min.",
+    "Wilt in the spinach, return the chicken and cook 5 min more.",
+    "Finish with fresh basil and extra Parmesan."
+   ],
+   "ingredients": [
+    {
+     "qty": "400 g",
+     "item": "Chicken tenderloins",
+     "aisle": "Meat & fish"
+    },
+    {
+     "qty": "2 tsp",
+     "item": "Oregano",
+     "aisle": "Pantry"
+    },
+    {
+     "qty": "2 tsp",
+     "item": "Paprika",
+     "aisle": "Pantry"
+    },
+    {
+     "qty": "2 cloves",
+     "item": "Garlic",
+     "aisle": "Produce"
+    },
+    {
+     "qty": "1",
+     "item": "Shallot",
+     "aisle": "Produce"
+    },
+    {
+     "qty": "60 ml",
+     "item": "Dry white wine",
+     "aisle": "Pantry"
+    },
+    {
+     "qty": "100 ml",
+     "item": "Chicken stock",
+     "aisle": "Pantry"
+    },
+    {
+     "qty": "350 ml",
+     "item": "Heavy cream",
+     "aisle": "Dairy & eggs"
+    },
+    {
+     "qty": "1 tbsp",
+     "item": "Tomato paste",
+     "aisle": "Pantry"
+    },
+    {
+     "qty": "50 g",
+     "item": "Parmesan, grated",
+     "aisle": "Dairy & eggs"
+    },
+    {
+     "qty": "1/2 jar",
+     "item": "Sun-dried tomatoes",
+     "aisle": "Pantry"
+    },
+    {
+     "qty": "3-4 handfuls",
+     "item": "Fresh spinach",
+     "aisle": "Produce"
+    },
+    {
+     "qty": "1 bunch",
+     "item": "Fresh basil",
+     "aisle": "Produce"
+    }
+   ],
+   "source": {
+    "platform": "tiktok",
+    "handle": "foodie_mette",
+    "name": "foodie_mette",
+    "avatar": "https://social-catalog-static.oriane.xyz/oriane-handles/tiktok/foodie_mette/pfp.webp",
+    "thumb": "https://social-catalog-static.oriane.xyz/oriane-contents/tiktok/7558537578933243158/thumbnail.webp",
+    "publishedAt": "2025-10-07T17:46:13.000Z",
+    "views": 5700000,
+    "likes": 319600,
+    "comments": 594,
+    "followers": 73331,
+    "verified": false,
+    "url": "https://www.tiktok.com/@foodie_mette/video/7558537578933243158",
+    "duration": 62
+   },
+   "proof": {
+    "query": "marry me chicken",
+    "videos": 802,
+    "totalViews": 295760720,
+    "avgViews": 368778.9526184539,
+    "avgEngagement": 4.89061098371215
+   },
+   "alsoMadeBy": [
+    {
+     "platform": "instagram",
+     "handle": "badbatchbaking",
+     "name": "Mallory Austin | Food Blogger",
+     "avatar": "https://social-catalog-static.oriane.xyz/oriane-handles/instagram/badbatchbaking/pfp.webp",
+     "thumb": "https://social-catalog-static.oriane.xyz/oriane-contents/instagram/Dfvbfo5v1x_/thumbnail.webp",
+     "publishedAt": "2026-11-14T23:53:57.000Z",
+     "views": 11279782,
+     "likes": 373114,
+     "url": "https://www.instagram.com/reel/Dfvbfo5v1x_/"
+    },
+    {
+     "platform": "tiktok",
+     "handle": "thecontrarianmoney",
+     "name": "Jeremy | \ud83c\udf74Food Vlogs",
+     "avatar": "https://social-catalog-static.oriane.xyz/oriane-handles/tiktok/thecontrarianmoney/pfp.webp",
+     "thumb": "https://social-catalog-static.oriane.xyz/oriane-contents/tiktok/7690655353888836895/thumbnail.webp",
+     "publishedAt": "2026-09-28T18:30:53.000Z",
+     "views": 9200000,
+     "likes": 7597,
+     "url": "https://www.tiktok.com/@thecontrarianmoney/video/7690655353888836895"
+    },
+    {
+     "platform": "instagram",
+     "handle": "youfoodz",
+     "name": "Youfoodz",
+     "avatar": "https://social-catalog-static.oriane.xyz/oriane-handles/instagram/youfoodz/pfp.webp",
+     "thumb": "https://social-catalog-static.oriane.xyz/oriane-contents/instagram/DdFkbfElFfP/thumbnail.webp",
+     "publishedAt": "2026-09-10T00:40:13.000Z",
+     "views": 7854222,
+     "likes": 1975,
+     "url": "https://www.instagram.com/reel/DdFkbfElFfP/"
+    },
+    {
+     "platform": "instagram",
+     "handle": "breadbakebeyond",
+     "name": "Yarin Danieli",
+     "avatar": "https://social-catalog-static.oriane.xyz/oriane-handles/instagram/breadbakebeyond/pfp.webp",
+     "thumb": "https://social-catalog-static.oriane.xyz/oriane-contents/instagram/DP420likkuc/thumbnail.webp",
+     "publishedAt": "2025-10-16T23:25:01.000Z",
+     "views": 6663649,
+     "likes": 96384,
+     "url": "https://www.instagram.com/reel/DP420likkuc/"
+    },
+    {
+     "platform": "tiktok",
+     "handle": "hayleighluttmers",
+     "name": "Hayleigh Luttmers",
+     "avatar": "https://social-catalog-static.oriane.xyz/oriane-handles/tiktok/hayleighluttmers/pfp.webp",
+     "thumb": "https://social-catalog-static.oriane.xyz/oriane-contents/tiktok/7691299442829331725/thumbnail.webp",
+     "publishedAt": "2026-09-30T12:10:15.000Z",
+     "views": 6600000,
+     "likes": 45700,
+     "url": "https://www.tiktok.com/@hayleighluttmers/video/7691299442829331725"
+    },
+    {
+     "platform": "tiktok",
+     "handle": "becky_bfit",
+     "name": "BECKY | HIGH PROTEIN RECIPES",
+     "avatar": "https://social-catalog-static.oriane.xyz/oriane-handles/tiktok/becky_bfit/pfp.webp",
+     "thumb": "https://social-catalog-static.oriane.xyz/oriane-contents/tiktok/7665051788369874198/thumbnail.webp",
+     "publishedAt": "2026-07-21T18:35:49.000Z",
+     "views": 5500000,
+     "likes": 481800,
+     "url": "https://www.tiktok.com/@becky_bfit/video/7665051788369874198"
+    }
+   ]
+  },
+  {
+   "slug": "shakshuka",
+   "title": "Saba Kaduri's Shakshuka",
+   "meal": "Breakfast",
+   "mins": 20,
+   "serves": 3,
+   "tags": [
+    "Vegetarian",
+    "One pan"
+   ],
+   "steps": [
+    "Warm the olive oil with salt, paprika, caraway and cumin to bloom the spices.",
+    "Layer sliced tomatoes, then peppers and garlic. Don't stir; simmer about 2 min until soft.",
+    "Mix in tomato paste, sugar and sweet chili sauce.",
+    "Add 3/4 cup water, stir and cook 5 min.",
+    "Crack the eggs over the sauce, top with cilantro and flaky salt.",
+    "Cover and cook on low about 10 min until the eggs are set how you like."
+   ],
+   "ingredients": [
+    {
+     "qty": "1/4 cup",
+     "item": "Extra virgin olive oil",
+     "aisle": "Pantry"
+    },
+    {
+     "qty": "1 tsp",
+     "item": "Paprika",
+     "aisle": "Pantry"
+    },
+    {
+     "qty": "1/2 tsp",
+     "item": "Ground cumin",
+     "aisle": "Pantry"
+    },
+    {
+     "qty": "1 tsp",
+     "item": "Caraway seeds",
+     "aisle": "Pantry"
+    },
+    {
+     "qty": "3",
+     "item": "Roma tomatoes",
+     "aisle": "Produce"
+    },
+    {
+     "qty": "1",
+     "item": "Long green pepper",
+     "aisle": "Produce"
+    },
+    {
+     "qty": "3 cloves",
+     "item": "Garlic",
+     "aisle": "Produce"
+    },
+    {
+     "qty": "4 tbsp",
+     "item": "Tomato paste",
+     "aisle": "Pantry"
+    },
+    {
+     "qty": "1 tsp",
+     "item": "Brown sugar",
+     "aisle": "Pantry"
+    },
+    {
+     "qty": "1 tsp",
+     "item": "Sweet chili sauce",
+     "aisle": "Pantry"
+    },
+    {
+     "qty": "6",
+     "item": "Eggs",
+     "aisle": "Dairy & eggs"
+    },
+    {
+     "qty": "2 tbsp",
+     "item": "Cilantro",
+     "aisle": "Produce"
+    }
+   ],
+   "source": {
+    "platform": "instagram",
+    "handle": "ruhamasfood",
+    "name": "RUHAMA SHITRIT",
+    "avatar": "https://social-catalog-static.oriane.xyz/oriane-handles/instagram/ruhamasfood/pfp.webp",
+    "thumb": "https://social-catalog-static.oriane.xyz/oriane-contents/instagram/DZ2xtaVCQ5g/thumbnail.webp",
+    "publishedAt": "2026-06-21T17:16:38.000Z",
+    "views": 3874095,
+    "likes": 46112,
+    "comments": 1251,
+    "followers": 1308433,
+    "verified": true,
+    "url": "https://www.instagram.com/reel/DZ2xtaVCQ5g/",
+    "duration": 111.366
+   },
+   "proof": {
+    "query": "shakshuka",
+    "videos": 1145,
+    "totalViews": 244749050,
+    "avgViews": 213754.6288209607,
+    "avgEngagement": 4.56091495066742
+   },
+   "alsoMadeBy": [
+    {
+     "platform": "instagram",
+     "handle": "_silvestrelucas",
+     "name": "Lucas Silvestre",
+     "avatar": "https://social-catalog-static.oriane.xyz/oriane-handles/instagram/_silvestrelucas/pfp.webp",
+     "thumb": "https://social-catalog-static.oriane.xyz/oriane-contents/instagram/DfUukpIN1HR/thumbnail.webp",
+     "publishedAt": "2026-11-04T15:03:07.000Z",
+     "views": 7646686,
+     "likes": 868,
+     "url": "https://www.instagram.com/reel/DfUukpIN1HR/"
+    },
+    {
+     "platform": "instagram",
+     "handle": "nutritionbykylie",
+     "name": "Kylie Sakaida",
+     "avatar": "https://social-catalog-static.oriane.xyz/oriane-handles/instagram/nutritionbykylie/pfp.webp",
+     "thumb": "https://social-catalog-static.oriane.xyz/oriane-contents/instagram/DU1BCS2D97f/thumbnail.webp",
+     "publishedAt": "2026-02-16T18:12:45.000Z",
+     "views": 3927914,
+     "likes": 70786,
+     "url": "https://www.instagram.com/reel/DU1BCS2D97f/"
+    },
+    {
+     "platform": "tiktok",
+     "handle": "ailutokman",
+     "name": "Ailu Tokman | RECETAS F\u00c1CILES",
+     "avatar": "https://social-catalog-static.oriane.xyz/oriane-handles/tiktok/ailutokman/pfp.webp",
+     "thumb": "https://social-catalog-static.oriane.xyz/oriane-contents/tiktok/7665465894067342610/thumbnail.webp",
+     "publishedAt": "2026-07-22T21:22:46.000Z",
+     "views": 3400000,
+     "likes": 187700,
+     "url": "https://www.tiktok.com/@ailutokman/video/7665465894067342610"
+    },
+    {
+     "platform": "tiktok",
+     "handle": "hollyzeilenga",
+     "name": "Holly Zeilenga",
+     "avatar": "https://social-catalog-static.oriane.xyz/oriane-handles/tiktok/hollyzeilenga/pfp.webp",
+     "thumb": "https://social-catalog-static.oriane.xyz/oriane-contents/tiktok/7656674020556918046/thumbnail.webp",
+     "publishedAt": "2026-06-29T04:46:08.000Z",
+     "views": 3400000,
+     "likes": 260800,
+     "url": "https://www.tiktok.com/@hollyzeilenga/video/7656674020556918046"
+    },
+    {
+     "platform": "tiktok",
+     "handle": "andrewcretaro",
+     "name": "Andrew Cretaro",
+     "avatar": "https://social-catalog-static.oriane.xyz/oriane-handles/tiktok/andrewcretaro/pfp.webp",
+     "thumb": "https://social-catalog-static.oriane.xyz/oriane-contents/tiktok/7567030951922961671/thumbnail.webp",
+     "publishedAt": "2025-10-30T15:04:50.000Z",
+     "views": 1600000,
+     "likes": 332,
+     "url": "https://www.tiktok.com/@andrewcretaro/video/7567030951922961671"
+    },
+    {
+     "platform": "instagram",
+     "handle": "bestchefkamol",
+     "name": "Kamoliddin | \ud83e\uddc4Quick, Fun & Easy Recipes \ud83d\udc4c",
+     "avatar": "https://social-catalog-static.oriane.xyz/oriane-handles/instagram/bestchefkamol/pfp.webp",
+     "thumb": "https://social-catalog-static.oriane.xyz/oriane-contents/instagram/DNbIAbeNC3c/thumbnail.webp",
+     "publishedAt": "2025-08-18T15:38:50.000Z",
+     "views": 938635,
+     "likes": 48681,
+     "url": "https://www.instagram.com/reel/DNbIAbeNC3c/"
+    }
+   ]
+  },
+  {
+   "slug": "baked-feta-pasta",
+   "title": "High-Protein Salmon Feta Pasta",
+   "meal": "Dinner",
+   "mins": 30,
+   "serves": 4,
+   "tags": [
+    "High protein",
+    "Sheet pan"
+   ],
+   "steps": [
+    "Preheat oven to 400\u00b0F / 200\u00b0C.",
+    "Add feta, cherry tomatoes and salmon to a baking dish. Drizzle with olive oil and season.",
+    "Bake 20-25 min until the salmon flakes and the tomatoes burst.",
+    "Stir in spinach and let it wilt 2-3 min.",
+    "Flake the salmon and mash feta and tomatoes into a creamy sauce.",
+    "Toss in the cooked penne, loosening with pasta water if needed."
+   ],
+   "ingredients": [
+    {
+     "qty": "4 fillets",
+     "item": "Salmon, skin removed",
+     "aisle": "Meat & fish"
+    },
+    {
+     "qty": "1 block (8 oz)",
+     "item": "Feta cheese",
+     "aisle": "Dairy & eggs"
+    },
+    {
+     "qty": "1 cup",
+     "item": "Cherry tomatoes",
+     "aisle": "Produce"
+    },
+    {
+     "qty": "3 tbsp",
+     "item": "Olive oil",
+     "aisle": "Pantry"
+    },
+    {
+     "qty": "2 tsp",
+     "item": "Oregano",
+     "aisle": "Pantry"
+    },
+    {
+     "qty": "1/2 tsp",
+     "item": "Garlic powder",
+     "aisle": "Pantry"
+    },
+    {
+     "qty": "5 oz",
+     "item": "Baby spinach",
+     "aisle": "Produce"
+    },
+    {
+     "qty": "8 oz",
+     "item": "Penne pasta",
+     "aisle": "Pantry"
+    }
+   ],
+   "source": {
+    "platform": "tiktok",
+    "handle": "feelgoodfoodie",
+    "name": "Feel Good Foodie",
+    "avatar": "https://social-catalog-static.oriane.xyz/oriane-handles/tiktok/feelgoodfoodie/pfp.webp",
+    "thumb": "https://social-catalog-static.oriane.xyz/oriane-contents/tiktok/7608781192132840734/thumbnail.webp",
+    "publishedAt": "2026-02-20T03:17:24.000Z",
+    "views": 2500000,
+    "likes": 105000,
+    "comments": 106,
+    "followers": 2128941,
+    "verified": true,
+    "url": "https://www.tiktok.com/@feelgoodfoodie/video/7608781192132840734",
+    "duration": 19
+   },
+   "proof": {
+    "query": "baked feta pasta",
+    "videos": 65,
+    "totalViews": 26217732,
+    "avgViews": 403349.72307692305,
+    "avgEngagement": 3.1852906280337883
+   },
+   "alsoMadeBy": [
+    {
+     "platform": "tiktok",
+     "handle": "itsaflavorfullife",
+     "name": "It\u2019s A Flavorful Life",
+     "avatar": "https://social-catalog-static.oriane.xyz/oriane-handles/tiktok/itsaflavorfullife/pfp.webp",
+     "thumb": "https://social-catalog-static.oriane.xyz/oriane-contents/tiktok/7658074939253099789/thumbnail.webp",
+     "publishedAt": "2026-07-02T23:22:07.000Z",
+     "views": 2300000,
+     "likes": 141000,
+     "url": "https://www.tiktok.com/@itsaflavorfullife/video/7658074939253099789"
+    },
+    {
+     "platform": "tiktok",
+     "handle": "dzunglewis",
+     "name": "Honeysuckle",
+     "avatar": "https://social-catalog-static.oriane.xyz/oriane-handles/tiktok/dzunglewis/pfp.webp",
+     "thumb": "https://social-catalog-static.oriane.xyz/oriane-contents/tiktok/7656862960110865677/thumbnail.webp",
+     "publishedAt": "2026-06-29T16:59:12.000Z",
+     "views": 2100000,
+     "likes": 232300,
+     "url": "https://www.tiktok.com/@dzunglewis/video/7656862960110865677"
+    },
+    {
+     "platform": "tiktok",
+     "handle": "logagm",
+     "name": "Logan",
+     "avatar": "https://social-catalog-static.oriane.xyz/oriane-handles/tiktok/logagm/pfp.webp",
+     "thumb": "https://social-catalog-static.oriane.xyz/oriane-contents/tiktok/7655798090821160210/thumbnail.webp",
+     "publishedAt": "2026-06-26T20:06:49.000Z",
+     "views": 1200000,
+     "likes": 7836,
+     "url": "https://www.tiktok.com/@logagm/video/7655798090821160210"
+    },
+    {
+     "platform": "tiktok",
+     "handle": "awriterwholikesfood",
+     "name": "An | A Writer Who Likes Food",
+     "avatar": "https://social-catalog-static.oriane.xyz/oriane-handles/tiktok/awriterwholikesfood/pfp.webp",
+     "thumb": "https://social-catalog-static.oriane.xyz/oriane-contents/tiktok/7575677326164266270/thumbnail.webp",
+     "publishedAt": "2025-11-22T22:17:28.000Z",
+     "views": 582800,
+     "likes": 52300,
+     "url": "https://www.tiktok.com/@awriterwholikesfood/video/7575677326164266270"
+    },
+    {
+     "platform": "instagram",
+     "handle": "cookistwow",
+     "name": "Cookist Wow",
+     "avatar": "https://social-catalog-static.oriane.xyz/oriane-handles/instagram/cookistwow/pfp.webp",
+     "thumb": "https://social-catalog-static.oriane.xyz/oriane-contents/instagram/DWyokzGgYYw/thumbnail.webp",
+     "publishedAt": "2026-04-06T13:02:30.000Z",
+     "views": 483526,
+     "likes": 2601,
+     "url": "https://www.instagram.com/reel/DWyokzGgYYw/"
+    }
+   ]
+  },
+  {
+   "slug": "overnight-oats",
+   "title": "Chocolate PB Overnight Oats",
+   "meal": "Breakfast",
+   "mins": 5,
+   "serves": 1,
+   "tags": [
+    "Meal prep",
+    "High protein"
+   ],
+   "steps": [
+    "Add oats, chia, powdered peanut butter and cinnamon to a jar.",
+    "Stir in yogurt, mashed banana and chocolate almond milk.",
+    "Optional: top with melted dark chocolate + coconut oil for a crackable shell.",
+    "Refrigerate overnight. Make a few jars for the week."
+   ],
+   "ingredients": [
+    {
+     "qty": "1/2 cup",
+     "item": "Rolled oats",
+     "aisle": "Pantry"
+    },
+    {
+     "qty": "2 tsp",
+     "item": "Chia seeds",
+     "aisle": "Pantry"
+    },
+    {
+     "qty": "1 tbsp",
+     "item": "Powdered peanut butter",
+     "aisle": "Pantry"
+    },
+    {
+     "qty": "1 pinch",
+     "item": "Cinnamon",
+     "aisle": "Pantry"
+    },
+    {
+     "qty": "1/4 cup",
+     "item": "Yogurt",
+     "aisle": "Dairy & eggs"
+    },
+    {
+     "qty": "1/2",
+     "item": "Banana, mashed",
+     "aisle": "Produce"
+    },
+    {
+     "qty": "1 cup",
+     "item": "Chocolate protein almond milk",
+     "aisle": "Dairy & eggs"
+    },
+    {
+     "qty": "1/4 cup",
+     "item": "Dark chocolate (optional shell)",
+     "aisle": "Pantry"
+    }
+   ],
+   "source": {
+    "platform": "tiktok",
+    "handle": "mariannas_pantry",
+    "name": "Marianna Moore",
+    "avatar": "https://social-catalog-static.oriane.xyz/oriane-handles/tiktok/mariannas_pantry/pfp.webp",
+    "thumb": "https://social-catalog-static.oriane.xyz/oriane-contents/tiktok/7658096609338739982/thumbnail.webp",
+    "publishedAt": "2026-07-03T00:46:31.000Z",
+    "views": 10300000,
+    "likes": 126100,
+    "comments": 441,
+    "followers": 1988973,
+    "verified": false,
+    "url": "https://www.tiktok.com/@mariannas_pantry/video/7658096609338739982",
+    "duration": 84
+   },
+   "proof": {
+    "query": "overnight oats",
+    "videos": 4799,
+    "totalViews": 1286938651,
+    "avgViews": 268168.0873098562,
+    "avgEngagement": 5.167860303364893
+   },
+   "alsoMadeBy": [
+    {
+     "platform": "tiktok",
+     "handle": "ayeyiathome",
+     "name": "Ayeyi",
+     "avatar": "https://social-catalog-static.oriane.xyz/oriane-handles/tiktok/ayeyiathome/pfp.webp",
+     "thumb": "https://social-catalog-static.oriane.xyz/oriane-contents/tiktok/7686587394010680590/thumbnail.webp",
+     "publishedAt": "2026-09-17T19:25:01.000Z",
+     "views": 28600000,
+     "likes": 12800,
+     "url": "https://www.tiktok.com/@ayeyiathome/video/7686587394010680590"
+    },
+    {
+     "platform": "tiktok",
+     "handle": "misslizheart",
+     "name": "Liz Heart",
+     "avatar": "https://social-catalog-static.oriane.xyz/oriane-handles/tiktok/misslizheart/pfp.webp",
+     "thumb": "https://social-catalog-static.oriane.xyz/oriane-contents/tiktok/7689931910071471391/thumbnail.webp",
+     "publishedAt": "2026-09-26T19:43:29.000Z",
+     "views": 26700000,
+     "likes": 87700,
+     "url": "https://www.tiktok.com/@misslizheart/video/7689931910071471391"
+    },
+    {
+     "platform": "tiktok",
+     "handle": "katiemortkaa",
+     "name": "Katie Mortka",
+     "avatar": "https://social-catalog-static.oriane.xyz/oriane-handles/tiktok/katiemortkaa/pfp.webp",
+     "thumb": "https://social-catalog-static.oriane.xyz/oriane-contents/tiktok/7709275980866653471/thumbnail.webp",
+     "publishedAt": "2026-11-17T22:48:31.000Z",
+     "views": 14800000,
+     "likes": 1600000,
+     "url": "https://www.tiktok.com/@katiemortkaa/video/7709275980866653471"
+    },
+    {
+     "platform": "tiktok",
+     "handle": "jose.elcook",
+     "name": "Jose el Cook",
+     "avatar": "https://social-catalog-static.oriane.xyz/oriane-handles/tiktok/jose.elcook/pfp.webp",
+     "thumb": "https://social-catalog-static.oriane.xyz/oriane-contents/tiktok/7650633959935659295/thumbnail.webp",
+     "publishedAt": "2026-06-12T22:07:32.000Z",
+     "views": 12000000,
+     "likes": 13000,
+     "url": "https://www.tiktok.com/@jose.elcook/video/7650633959935659295"
+    },
+    {
+     "platform": "instagram",
+     "handle": "lindsarnold",
+     "name": "Lindsay Arnold Cusick",
+     "avatar": "https://social-catalog-static.oriane.xyz/oriane-handles/instagram/lindsarnold/pfp.webp",
+     "thumb": "https://social-catalog-static.oriane.xyz/oriane-contents/instagram/DVel4L8Ee_e/thumbnail.webp",
+     "publishedAt": "2026-03-04T21:42:29.000Z",
+     "views": 11902839,
+     "likes": 2750,
+     "url": "https://www.instagram.com/reel/DVel4L8Ee_e/"
+    },
+    {
+     "platform": "instagram",
+     "handle": "katalysthealth",
+     "name": "Kat Condon I Gluten-Free Recipes",
+     "avatar": "https://social-catalog-static.oriane.xyz/oriane-handles/instagram/katalysthealth/pfp.webp",
+     "thumb": "https://social-catalog-static.oriane.xyz/oriane-contents/instagram/DS2hhY2CREq/thumbnail.webp",
+     "publishedAt": "2025-12-29T15:12:54.000Z",
+     "views": 8283694,
+     "likes": 17072,
+     "url": "https://www.instagram.com/reel/DS2hhY2CREq/"
+    }
+   ]
+  },
+  {
+   "slug": "smash-burger-tacos",
+   "title": "Smash Burger Tacos",
+   "meal": "Dinner",
+   "mins": 25,
+   "serves": 4,
+   "tags": [
+    "Crowd pleaser",
+    "Weeknight"
+   ],
+   "steps": [
+    "Roll beef into small balls and smash them thin onto each tortilla.",
+    "Season with salt and black pepper.",
+    "Cook tortilla-side up, meat-side down in a hot oiled pan; top with cheddar.",
+    "Mix mayo, ketchup, mustard, pickle juice and spices for the sauce.",
+    "Fill with sauce, lettuce and caramelized onion, fold and serve."
+   ],
+   "ingredients": [
+    {
+     "qty": "700 g",
+     "item": "Ground beef",
+     "aisle": "Meat & fish"
+    },
+    {
+     "qty": "8-10",
+     "item": "Mini tortillas",
+     "aisle": "Pantry"
+    },
+    {
+     "qty": "10 slices",
+     "item": "Cheddar cheese",
+     "aisle": "Dairy & eggs"
+    },
+    {
+     "qty": "1 cup",
+     "item": "Lettuce, chopped",
+     "aisle": "Produce"
+    },
+    {
+     "qty": "1",
+     "item": "Onion, caramelized",
+     "aisle": "Produce"
+    },
+    {
+     "qty": "3 tbsp",
+     "item": "Mayo",
+     "aisle": "Pantry"
+    },
+    {
+     "qty": "2 tbsp",
+     "item": "Ketchup",
+     "aisle": "Pantry"
+    },
+    {
+     "qty": "1 tbsp",
+     "item": "Dijon mustard",
+     "aisle": "Pantry"
+    },
+    {
+     "qty": "2 tbsp",
+     "item": "Pickle juice",
+     "aisle": "Pantry"
+    },
+    {
+     "qty": "1 tbsp",
+     "item": "Paprika",
+     "aisle": "Pantry"
+    }
+   ],
+   "source": {
+    "platform": "instagram",
+    "handle": "ayline.ea",
+    "name": "AYLIN ELMA \ud83e\udd8b",
+    "avatar": "https://social-catalog-static.oriane.xyz/oriane-handles/instagram/ayline.ea/pfp.webp",
+    "thumb": "https://social-catalog-static.oriane.xyz/oriane-contents/instagram/DWZRcJpjf0C/thumbnail.webp",
+    "publishedAt": "2026-03-27T16:39:37.000Z",
+    "views": 2812485,
+    "likes": 83336,
+    "comments": 180,
+    "followers": 998175,
+    "verified": true,
+    "url": "https://www.instagram.com/reel/DWZRcJpjf0C/",
+    "duration": 27.1
+   },
+   "proof": {
+    "query": "smash burger tacos",
+    "videos": 171,
+    "totalViews": 109512467,
+    "avgViews": 640423.783625731,
+    "avgEngagement": 4.969833808351345
+   },
+   "alsoMadeBy": [
+    {
+     "platform": "tiktok",
+     "handle": "ashlyntworek",
+     "name": "ashlyn \u2661\u2027\u208a\u02da",
+     "avatar": "https://social-catalog-static.oriane.xyz/oriane-handles/tiktok/ashlyntworek/pfp.webp",
+     "thumb": "https://social-catalog-static.oriane.xyz/oriane-contents/tiktok/7649811705517640974/thumbnail.webp",
+     "publishedAt": "2026-06-10T16:56:36.000Z",
+     "views": 50600000,
+     "likes": 126600,
+     "url": "https://www.tiktok.com/@ashlyntworek/video/7649811705517640974"
+    },
+    {
+     "platform": "tiktok",
+     "handle": "waitrose",
+     "name": "Waitrose & Partners",
+     "avatar": "https://social-catalog-static.oriane.xyz/oriane-handles/tiktok/waitrose/pfp.webp",
+     "thumb": "https://social-catalog-static.oriane.xyz/oriane-contents/tiktok/7651919056039103766/thumbnail.webp",
+     "publishedAt": "2026-06-16T09:14:12.000Z",
+     "views": 3800000,
+     "likes": 4282,
+     "url": "https://www.tiktok.com/@waitrose/video/7651919056039103766"
+    },
+    {
+     "platform": "tiktok",
+     "handle": "hunt4shredz",
+     "name": "hunt4shredz",
+     "avatar": "https://social-catalog-static.oriane.xyz/oriane-handles/tiktok/hunt4shredz/pfp.webp",
+     "thumb": "https://social-catalog-static.oriane.xyz/oriane-contents/tiktok/7611966648278322445/thumbnail.webp",
+     "publishedAt": "2026-02-28T17:18:42.000Z",
+     "views": 3000000,
+     "likes": 99800,
+     "url": "https://www.tiktok.com/@hunt4shredz/video/7611966648278322445"
+    },
+    {
+     "platform": "instagram",
+     "handle": "essen_paradies",
+     "name": "Ana Negoita",
+     "avatar": "https://social-catalog-static.oriane.xyz/oriane-handles/instagram/essen_paradies/pfp.webp",
+     "thumb": "https://social-catalog-static.oriane.xyz/oriane-contents/instagram/DcMYoUsCiW2/thumbnail.webp",
+     "publishedAt": "2026-08-18T19:40:42.000Z",
+     "views": 2706781,
+     "likes": 82784,
+     "url": "https://www.instagram.com/reel/DcMYoUsCiW2/"
+    },
+    {
+     "platform": "instagram",
+     "handle": "bobbyparrish",
+     "name": "Bobby Parrish",
+     "avatar": "https://social-catalog-static.oriane.xyz/oriane-handles/instagram/bobbyparrish/pfp.webp",
+     "thumb": "https://social-catalog-static.oriane.xyz/oriane-contents/instagram/DaWGnZFyuJX/thumbnail.webp",
+     "publishedAt": "2026-07-03T21:13:01.000Z",
+     "views": 2473279,
+     "likes": 33290,
+     "url": "https://www.instagram.com/reel/DaWGnZFyuJX/"
+    },
+    {
+     "platform": "instagram",
+     "handle": "andrescooking",
+     "name": "ANDRES DE OLIVEIRA",
+     "avatar": "https://social-catalog-static.oriane.xyz/oriane-handles/instagram/andrescooking/pfp.webp",
+     "thumb": "https://social-catalog-static.oriane.xyz/oriane-contents/instagram/DbyUXd9xpu3/thumbnail.webp",
+     "publishedAt": "2026-08-08T16:43:15.000Z",
+     "views": 2064227,
+     "likes": 98072,
+     "url": "https://www.instagram.com/reel/DbyUXd9xpu3/"
+    }
+   ]
+  },
+  {
+   "slug": "dubai-chocolate",
+   "title": "Dubai Chocolate Cheesecake",
+   "meal": "Dessert",
+   "mins": 90,
+   "serves": 12,
+   "tags": [
+    "Viral",
+    "Weekend project"
+   ],
+   "steps": [
+    "Toast 2 cups kataifi in butter with sugar, pistachios and salt; press into a springform pan.",
+    "Beat cream cheese, sour cream, heavy cream, sugar, flour, corn starch and vanilla; add eggs one at a time.",
+    "Pour over the crust and bake low and slow in a water bath; cool completely.",
+    "Toast the remaining kataifi and fold it into the pistachio cream; spread over the cheesecake.",
+    "Finish with melted dark chocolate and crushed pistachios. Chill before slicing."
+   ],
+   "ingredients": [
+    {
+     "qty": "3.5 cups",
+     "item": "Kataifi pastry",
+     "aisle": "Pantry"
+    },
+    {
+     "qty": "5 tbsp",
+     "item": "Butter",
+     "aisle": "Dairy & eggs"
+    },
+    {
+     "qty": "1/2 cup",
+     "item": "Raw pistachios",
+     "aisle": "Pantry"
+    },
+    {
+     "qty": "3 x 8 oz",
+     "item": "Cream cheese",
+     "aisle": "Dairy & eggs"
+    },
+    {
+     "qty": "1/3 cup",
+     "item": "Sour cream",
+     "aisle": "Dairy & eggs"
+    },
+    {
+     "qty": "3/4 cup",
+     "item": "Heavy cream",
+     "aisle": "Dairy & eggs"
+    },
+    {
+     "qty": "1 1/3 cups",
+     "item": "Sugar",
+     "aisle": "Pantry"
+    },
+    {
+     "qty": "3",
+     "item": "Eggs",
+     "aisle": "Dairy & eggs"
+    },
+    {
+     "qty": "1 cup",
+     "item": "Pistachio cream",
+     "aisle": "Pantry"
+    },
+    {
+     "qty": "125 g",
+     "item": "Dark chocolate (66%)",
+     "aisle": "Pantry"
+    }
+   ],
+   "source": {
+    "platform": "instagram",
+    "handle": "turkuazkitchen",
+    "name": "Betul Tunc",
+    "avatar": "https://social-catalog-static.oriane.xyz/oriane-handles/instagram/turkuazkitchen/pfp.webp",
+    "thumb": "https://social-catalog-static.oriane.xyz/oriane-contents/instagram/Da8BYJZNetL/thumbnail.webp",
+    "publishedAt": "2026-07-18T14:40:20.000Z",
+    "views": 8813474,
+    "likes": 373324,
+    "comments": 1232,
+    "followers": 10504804,
+    "verified": true,
+    "url": "https://www.instagram.com/reel/Da8BYJZNetL/",
+    "duration": 70.237
+   },
+   "proof": {
+    "query": "dubai chocolate",
+    "videos": 6522,
+    "totalViews": 3548747597,
+    "avgViews": 544119.5334253296,
+    "avgEngagement": 5.76732397019587
+   },
+   "alsoMadeBy": [
+    {
+     "platform": "tiktok",
+     "handle": "official.mrhungry",
+     "name": "MR.HUNGRYY",
+     "avatar": "https://social-catalog-static.oriane.xyz/oriane-handles/tiktok/official.mrhungry/pfp.webp",
+     "thumb": "https://social-catalog-static.oriane.xyz/oriane-contents/tiktok/7609415270527995149/thumbnail.webp",
+     "publishedAt": "2026-02-21T20:18:01.000Z",
+     "views": 75800000,
+     "likes": 4600000,
+     "url": "https://www.tiktok.com/@official.mrhungry/video/7609415270527995149"
+    },
+    {
+     "platform": "tiktok",
+     "handle": "baklaeats",
+     "name": "BaklaEats",
+     "avatar": "https://social-catalog-static.oriane.xyz/oriane-handles/tiktok/baklaeats/pfp.webp",
+     "thumb": "https://social-catalog-static.oriane.xyz/oriane-contents/tiktok/7606473898510585106/thumbnail.webp",
+     "publishedAt": "2026-02-13T22:03:42.000Z",
+     "views": 60800000,
+     "likes": 3600000,
+     "url": "https://www.tiktok.com/@baklaeats/video/7606473898510585106"
+    },
+    {
+     "platform": "tiktok",
+     "handle": "baderalsafar",
+     "name": "Bader Al Safar",
+     "avatar": "https://social-catalog-static.oriane.xyz/oriane-handles/tiktok/baderalsafar/pfp.webp",
+     "thumb": "https://social-catalog-static.oriane.xyz/oriane-contents/tiktok/7582344155876052255/thumbnail.webp",
+     "publishedAt": "2025-12-10T21:27:57.000Z",
+     "views": 56900000,
+     "likes": 1800000,
+     "url": "https://www.tiktok.com/@baderalsafar/video/7582344155876052255"
+    },
+    {
+     "platform": "tiktok",
+     "handle": "impossibleruns",
+     "name": "ImpossibleRuns",
+     "avatar": "https://social-catalog-static.oriane.xyz/oriane-handles/tiktok/impossibleruns/pfp.webp",
+     "thumb": "https://social-catalog-static.oriane.xyz/oriane-contents/tiktok/7661690634725592350/thumbnail.webp",
+     "publishedAt": "2026-07-12T17:13:04.000Z",
+     "views": 52000000,
+     "likes": 242400,
+     "url": "https://www.tiktok.com/@impossibleruns/video/7661690634725592350"
+    },
+    {
+     "platform": "tiktok",
+     "handle": "adamsevani",
+     "name": "Adam Sevani",
+     "avatar": "https://social-catalog-static.oriane.xyz/oriane-handles/tiktok/adamsevani/pfp.webp",
+     "thumb": "https://social-catalog-static.oriane.xyz/oriane-contents/tiktok/7527389974556069175/thumbnail.webp",
+     "publishedAt": "2025-07-15T19:18:13.000Z",
+     "views": 45200000,
+     "likes": 7400000,
+     "url": "https://www.tiktok.com/@adamsevani/video/7527389974556069175"
+    },
+    {
+     "platform": "tiktok",
+     "handle": "kaitlyneats",
+     "name": "Kaitlyn Lavery",
+     "avatar": "https://social-catalog-static.oriane.xyz/oriane-handles/tiktok/kaitlyneats/pfp.webp",
+     "thumb": "https://social-catalog-static.oriane.xyz/oriane-contents/tiktok/7662745333801176351/thumbnail.webp",
+     "publishedAt": "2026-07-15T13:25:55.000Z",
+     "views": 45200000,
+     "likes": 228000,
+     "url": "https://www.tiktok.com/@kaitlyneats/video/7662745333801176351"
+    }
+   ]
+  },
+  {
+   "slug": "birria-tacos",
+   "title": "Birria Tacos",
+   "meal": "Dinner",
+   "mins": 180,
+   "serves": 4,
+   "tags": [
+    "Slow cook",
+    "Weekend"
+   ],
+   "steps": [
+    "Blend rehydrated chilies with garlic, onion, tomato, tomato paste and spices.",
+    "Brown the beef, cover with the sauce and broth, and simmer low until it shreds (about 2.5 h).",
+    "Shred the beef; keep the broth as consomm\u00e9.",
+    "Dip tortillas in the fat on top of the consomm\u00e9, fill with beef and mozzarella, and crisp in a pan.",
+    "Serve with onion, cilantro, lemon and a cup of consomm\u00e9 for dipping."
+   ],
+   "ingredients": [
+    {
+     "qty": "600 g",
+     "item": "Beef chuck",
+     "aisle": "Meat & fish"
+    },
+    {
+     "qty": "2",
+     "item": "Dried red chilies",
+     "aisle": "Pantry"
+    },
+    {
+     "qty": "4 cloves",
+     "item": "Garlic",
+     "aisle": "Produce"
+    },
+    {
+     "qty": "1",
+     "item": "Onion",
+     "aisle": "Produce"
+    },
+    {
+     "qty": "1",
+     "item": "Tomato",
+     "aisle": "Produce"
+    },
+    {
+     "qty": "1 tsp",
+     "item": "Tomato paste",
+     "aisle": "Pantry"
+    },
+    {
+     "qty": "1/2 tsp",
+     "item": "Cumin",
+     "aisle": "Pantry"
+    },
+    {
+     "qty": "1 stick",
+     "item": "Cinnamon",
+     "aisle": "Pantry"
+    },
+    {
+     "qty": "1 tsp",
+     "item": "Paprika",
+     "aisle": "Pantry"
+    },
+    {
+     "qty": "2 cups",
+     "item": "Beef broth",
+     "aisle": "Pantry"
+    },
+    {
+     "qty": "8",
+     "item": "Tortillas",
+     "aisle": "Pantry"
+    },
+    {
+     "qty": "1 cup",
+     "item": "Mozzarella",
+     "aisle": "Dairy & eggs"
+    },
+    {
+     "qty": "1 bunch",
+     "item": "Cilantro",
+     "aisle": "Produce"
+    },
+    {
+     "qty": "1",
+     "item": "Lemon",
+     "aisle": "Produce"
+    }
+   ],
+   "source": {
+    "platform": "tiktok",
+    "handle": "_nada_dl",
+    "name": "Nada dl",
+    "avatar": "https://social-catalog-static.oriane.xyz/oriane-handles/tiktok/_nada_dl/pfp.webp",
+    "thumb": "https://social-catalog-static.oriane.xyz/oriane-contents/tiktok/7632317508925672726/thumbnail.webp",
+    "publishedAt": "2026-04-24T13:30:08.000Z",
+    "views": 3900000,
+    "likes": 307200,
+    "comments": 391,
+    "followers": 764565,
+    "verified": false,
+    "url": "https://www.tiktok.com/@_nada_dl/video/7632317508925672726",
+    "duration": 63
+   },
+   "proof": {
+    "query": "birria tacos",
+    "videos": 1612,
+    "totalViews": 510286814,
+    "avgViews": 316555.09553349874,
+    "avgEngagement": 6.344446940649012
+   },
+   "alsoMadeBy": [
+    {
+     "platform": "tiktok",
+     "handle": "kennylsong",
+     "name": "Kenny Song",
+     "avatar": "https://social-catalog-static.oriane.xyz/oriane-handles/tiktok/kennylsong/pfp.webp",
+     "thumb": "https://social-catalog-static.oriane.xyz/oriane-contents/tiktok/7646952547214740757/thumbnail.webp",
+     "publishedAt": "2026-06-03T00:01:34.000Z",
+     "views": 13000000,
+     "likes": 2300000,
+     "url": "https://www.tiktok.com/@kennylsong/video/7646952547214740757"
+    },
+    {
+     "platform": "tiktok",
+     "handle": "logagm",
+     "name": "Logan",
+     "avatar": "https://social-catalog-static.oriane.xyz/oriane-handles/tiktok/logagm/pfp.webp",
+     "thumb": "https://social-catalog-static.oriane.xyz/oriane-contents/tiktok/7639809317159456018/thumbnail.webp",
+     "publishedAt": "2026-05-14T18:02:08.000Z",
+     "views": 9800000,
+     "likes": 179300,
+     "url": "https://www.tiktok.com/@logagm/video/7639809317159456018"
+    },
+    {
+     "platform": "tiktok",
+     "handle": "aliviadonai",
+     "name": "aliviadonai",
+     "avatar": "https://social-catalog-static.oriane.xyz/oriane-handles/tiktok/aliviadonai/pfp.webp",
+     "thumb": "https://social-catalog-static.oriane.xyz/oriane-contents/tiktok/7589895964924710157/thumbnail.webp",
+     "publishedAt": "2025-12-31T05:52:58.000Z",
+     "views": 8400000,
+     "likes": 892900,
+     "url": "https://www.tiktok.com/@aliviadonai/video/7589895964924710157"
+    },
+    {
+     "platform": "tiktok",
+     "handle": "aiyannace",
+     "name": "Aiyanna\ud83e\udeb8",
+     "avatar": "https://social-catalog-static.oriane.xyz/oriane-handles/tiktok/aiyannace/pfp.webp",
+     "thumb": "https://social-catalog-static.oriane.xyz/oriane-contents/tiktok/7576475326381935903/thumbnail.webp",
+     "publishedAt": "2025-11-25T01:54:02.000Z",
+     "views": 8100000,
+     "likes": 1300000,
+     "url": "https://www.tiktok.com/@aiyannace/video/7576475326381935903"
+    },
+    {
+     "platform": "tiktok",
+     "handle": "valerianatttt",
+     "name": "Valeria",
+     "avatar": "https://social-catalog-static.oriane.xyz/oriane-handles/tiktok/valerianatttt/pfp.webp",
+     "thumb": "https://social-catalog-static.oriane.xyz/oriane-contents/tiktok/7609812541572648206/thumbnail.webp",
+     "publishedAt": "2026-02-22T21:59:37.000Z",
+     "views": 7500000,
+     "likes": 1400000,
+     "url": "https://www.tiktok.com/@valerianatttt/video/7609812541572648206"
+    },
+    {
+     "platform": "tiktok",
+     "handle": "iambiggroove",
+     "name": "Biggroove",
+     "avatar": "https://social-catalog-static.oriane.xyz/oriane-handles/tiktok/iambiggroove/pfp.webp",
+     "thumb": "https://social-catalog-static.oriane.xyz/oriane-contents/tiktok/7636069124824648973/thumbnail.webp",
+     "publishedAt": "2026-05-04T16:09:01.000Z",
+     "views": 7400000,
+     "likes": 383500,
+     "url": "https://www.tiktok.com/@iambiggroove/video/7636069124824648973"
+    }
+   ]
+  },
+  {
+   "slug": "cottage-cheese-flatbread",
+   "title": "Cottage Cheese Flatbread",
+   "meal": "Lunch",
+   "mins": 45,
+   "serves": 2,
+   "tags": [
+    "3 ingredients",
+    "Low carb"
+   ],
+   "steps": [
+    "Blend cottage cheese, eggs and seasonings until completely smooth.",
+    "Spread thin on a lined baking tray.",
+    "Bake at 325-350\u00b0F for about 40 min until golden and firm.",
+    "Cool, then use as a wrap or sandwich bread."
+   ],
+   "ingredients": [
+    {
+     "qty": "1 cup",
+     "item": "Cottage cheese",
+     "aisle": "Dairy & eggs"
+    },
+    {
+     "qty": "2",
+     "item": "Eggs",
+     "aisle": "Dairy & eggs"
+    },
+    {
+     "qty": "1/2 tsp",
+     "item": "Salt",
+     "aisle": "Pantry"
+    },
+    {
+     "qty": "1/4 tsp",
+     "item": "Garlic powder",
+     "aisle": "Pantry"
+    },
+    {
+     "qty": "1/4 tsp",
+     "item": "Onion powder",
+     "aisle": "Pantry"
+    }
+   ],
+   "source": {
+    "platform": "instagram",
+    "handle": "tasteofhome",
+    "name": "Taste of Home",
+    "avatar": "https://social-catalog-static.oriane.xyz/oriane-handles/instagram/tasteofhome/pfp.webp",
+    "thumb": "https://social-catalog-static.oriane.xyz/oriane-contents/instagram/DVt6cM8icRQ/thumbnail.webp",
+    "publishedAt": "2026-03-10T20:30:55.000Z",
+    "views": 60036,
+    "likes": 439,
+    "comments": 18,
+    "followers": 2149947,
+    "verified": true,
+    "url": "https://www.instagram.com/reel/DVt6cM8icRQ/",
+    "duration": 44.288
+   },
+   "proof": {
+    "query": "cottage cheese flatbread",
+    "videos": 15,
+    "totalViews": 1366566,
+    "avgViews": 91104.4,
+    "avgEngagement": 4.889281402644465
+   },
+   "alsoMadeBy": [
+    {
+     "platform": "tiktok",
+     "handle": "insulinresistant1",
+     "name": "Justin / Stop Spiking Sugar",
+     "avatar": "https://social-catalog-static.oriane.xyz/oriane-handles/tiktok/insulinresistant1/pfp.webp",
+     "thumb": "https://social-catalog-static.oriane.xyz/oriane-contents/tiktok/7615045807796178196/thumbnail.webp",
+     "publishedAt": "2026-03-09T00:27:11.000Z",
+     "views": 268600,
+     "likes": 11900,
+     "url": "https://www.tiktok.com/@insulinresistant1/video/7615045807796178196"
+    },
+    {
+     "platform": "instagram",
+     "handle": "leenaabed_",
+     "name": "Leena Abed | Nutritionist",
+     "avatar": "https://social-catalog-static.oriane.xyz/oriane-handles/instagram/leenaabed_/pfp.webp",
+     "thumb": "https://social-catalog-static.oriane.xyz/oriane-contents/instagram/DaVWqNWutuQ/thumbnail.webp",
+     "publishedAt": "2026-07-03T14:16:45.000Z",
+     "views": 190543,
+     "likes": 4446,
+     "url": "https://www.instagram.com/reel/DaVWqNWutuQ/"
+    },
+    {
+     "platform": "tiktok",
+     "handle": "mattandomar",
+     "name": "Matt & Omar",
+     "avatar": "https://social-catalog-static.oriane.xyz/oriane-handles/tiktok/mattandomar/pfp.webp",
+     "thumb": "https://social-catalog-static.oriane.xyz/oriane-contents/tiktok/7625691761192537374/thumbnail.webp",
+     "publishedAt": "2026-04-06T16:59:18.000Z",
+     "views": 165600,
+     "likes": 24900,
+     "url": "https://www.tiktok.com/@mattandomar/video/7625691761192537374"
+    },
+    {
+     "platform": "instagram",
+     "handle": "cakeontherun",
+     "name": "Laura Nightingale",
+     "avatar": "https://social-catalog-static.oriane.xyz/oriane-handles/instagram/cakeontherun/pfp.webp",
+     "thumb": "https://social-catalog-static.oriane.xyz/oriane-contents/instagram/DeqbAl6xVjK/thumbnail.webp",
+     "publishedAt": "2026-10-19T04:40:06.000Z",
+     "views": 156053,
+     "likes": 2161,
+     "url": "https://www.instagram.com/reel/DeqbAl6xVjK/"
+    },
+    {
+     "platform": "tiktok",
+     "handle": "maryamelzzz",
+     "name": "Maryamelzz",
+     "avatar": "https://social-catalog-static.oriane.xyz/oriane-handles/tiktok/maryamelzzz/pfp.webp",
+     "thumb": "https://social-catalog-static.oriane.xyz/oriane-contents/tiktok/7610077393461562632/thumbnail.webp",
+     "publishedAt": "2026-02-23T15:07:03.000Z",
+     "views": 107500,
+     "likes": 6722,
+     "url": "https://www.tiktok.com/@maryamelzzz/video/7610077393461562632"
+    },
+    {
+     "platform": "instagram",
+     "handle": "nutritionalsarah",
+     "name": "Sarah Williams, RDN",
+     "avatar": "https://social-catalog-static.oriane.xyz/oriane-handles/instagram/nutritionalsarah/pfp.webp",
+     "thumb": "https://social-catalog-static.oriane.xyz/oriane-contents/instagram/DXXx5VwhZ58/thumbnail.webp",
+     "publishedAt": "2026-04-20T23:15:00.000Z",
+     "views": 97110,
+     "likes": 1925,
+     "url": "https://www.instagram.com/reel/DXXx5VwhZ58/"
+    }
+   ]
+  },
+  {
+   "slug": "salmon-rice-bowl",
+   "title": "Baked Salmon Rice Bowl",
+   "meal": "Lunch",
+   "mins": 25,
+   "serves": 2,
+   "tags": [
+    "Meal prep",
+    "Fresh"
+   ],
+   "steps": [
+    "Cook washed rice in chicken broth.",
+    "Dice the salmon, season with smoked paprika, chili and garlic powder, and bake until just cooked.",
+    "Toss shredded cabbage, carrot and cucumber with lime and salt.",
+    "Build bowls with rice, salmon, slaw and avocado; finish with sriracha mayo and chives."
+   ],
+   "ingredients": [
+    {
+     "qty": "2 fillets",
+     "item": "Salmon",
+     "aisle": "Meat & fish"
+    },
+    {
+     "qty": "1 cup",
+     "item": "Rice",
+     "aisle": "Pantry"
+    },
+    {
+     "qty": "2 cups",
+     "item": "Chicken broth",
+     "aisle": "Pantry"
+    },
+    {
+     "qty": "1/4 head",
+     "item": "Red & green cabbage",
+     "aisle": "Produce"
+    },
+    {
+     "qty": "1",
+     "item": "Carrot",
+     "aisle": "Produce"
+    },
+    {
+     "qty": "1",
+     "item": "Cucumber",
+     "aisle": "Produce"
+    },
+    {
+     "qty": "1",
+     "item": "Avocado",
+     "aisle": "Produce"
+    },
+    {
+     "qty": "1",
+     "item": "Lime",
+     "aisle": "Produce"
+    },
+    {
+     "qty": "2 tbsp",
+     "item": "Mayo",
+     "aisle": "Pantry"
+    },
+    {
+     "qty": "1 tbsp",
+     "item": "Sriracha",
+     "aisle": "Pantry"
+    }
+   ],
+   "source": {
+    "platform": "instagram",
+    "handle": "joebaena",
+    "name": "Joseph Baena",
+    "avatar": "https://social-catalog-static.oriane.xyz/oriane-handles/instagram/joebaena/pfp.webp",
+    "thumb": "https://social-catalog-static.oriane.xyz/oriane-contents/instagram/DXM2UzDjTaw/thumbnail.webp",
+    "publishedAt": "2026-04-16T17:30:20.000Z",
+    "views": 1094456,
+    "likes": 68569,
+    "comments": 1668,
+    "followers": 965000,
+    "verified": true,
+    "url": "https://www.instagram.com/reel/DXM2UzDjTaw/",
+    "duration": 54.24
+   },
+   "proof": {
+    "query": "salmon rice bowl",
+    "videos": 151,
+    "totalViews": 48715850,
+    "avgViews": 322621.5231788079,
+    "avgEngagement": 5.409192426003741
+   },
+   "alsoMadeBy": [
+    {
+     "platform": "tiktok",
+     "handle": "meeraefirkins",
+     "name": "meerae",
+     "avatar": "https://social-catalog-static.oriane.xyz/oriane-handles/tiktok/meeraefirkins/pfp.webp",
+     "thumb": "https://social-catalog-static.oriane.xyz/oriane-contents/tiktok/7662414431791500557/thumbnail.webp",
+     "publishedAt": "2026-07-14T16:02:00.000Z",
+     "views": 5300000,
+     "likes": 49100,
+     "url": "https://www.tiktok.com/@meeraefirkins/video/7662414431791500557"
+    },
+    {
+     "platform": "instagram",
+     "handle": "injamieskitchen",
+     "name": "Jamie Fielding | Easy Recipes & Amazon Finds",
+     "avatar": "https://social-catalog-static.oriane.xyz/oriane-handles/instagram/injamieskitchen/pfp.webp",
+     "thumb": "https://social-catalog-static.oriane.xyz/oriane-contents/instagram/DV9tRATjZqq/thumbnail.webp",
+     "publishedAt": "2026-03-16T23:45:29.000Z",
+     "views": 3827691,
+     "likes": 282983,
+     "url": "https://www.instagram.com/reel/DV9tRATjZqq/"
+    },
+    {
+     "platform": "tiktok",
+     "handle": "ellena_fit",
+     "name": "Ellie",
+     "avatar": "https://social-catalog-static.oriane.xyz/oriane-handles/tiktok/ellena_fit/pfp.webp",
+     "thumb": "https://social-catalog-static.oriane.xyz/oriane-contents/tiktok/7704756412882242838/thumbnail.webp",
+     "publishedAt": "2026-11-05T18:30:00.000Z",
+     "views": 2900000,
+     "likes": 295200,
+     "url": "https://www.tiktok.com/@ellena_fit/video/7704756412882242838"
+    },
+    {
+     "platform": "tiktok",
+     "handle": "mattpeterson_",
+     "name": "mattpeterson_",
+     "avatar": "https://social-catalog-static.oriane.xyz/oriane-handles/tiktok/mattpeterson_/pfp.webp",
+     "thumb": "https://social-catalog-static.oriane.xyz/oriane-contents/tiktok/7635787602955619597/thumbnail.webp",
+     "publishedAt": "2026-05-03T21:56:06.000Z",
+     "views": 2500000,
+     "likes": 582100,
+     "url": "https://www.tiktok.com/@mattpeterson_/video/7635787602955619597"
+    },
+    {
+     "platform": "tiktok",
+     "handle": "faithsfresh",
+     "name": "FAITH",
+     "avatar": "https://social-catalog-static.oriane.xyz/oriane-handles/tiktok/faithsfresh/pfp.webp",
+     "thumb": "https://social-catalog-static.oriane.xyz/oriane-contents/tiktok/7650318318498254093/thumbnail.webp",
+     "publishedAt": "2026-06-12T01:42:37.000Z",
+     "views": 1600000,
+     "likes": 183500,
+     "url": "https://www.tiktok.com/@faithsfresh/video/7650318318498254093"
+    },
+    {
+     "platform": "tiktok",
+     "handle": "chef_hiro",
+     "name": "\u30b7\u30a7\u30d5\u30d2\u30ed\ud83c\udf63chefhiro",
+     "avatar": "https://social-catalog-static.oriane.xyz/oriane-handles/tiktok/chef_hiro/pfp.webp",
+     "thumb": "https://social-catalog-static.oriane.xyz/oriane-contents/tiktok/7685351197544320274/thumbnail.webp",
+     "publishedAt": "2026-09-14T11:27:53.000Z",
+     "views": 1500000,
+     "likes": 68500,
+     "url": "https://www.tiktok.com/@chef_hiro/video/7685351197544320274"
+    }
+   ]
+  }
+ ]
+}
