@@ -534,8 +534,8 @@ function FoodBook({ m, onReset }: { m: Match; onReset: () => void }) {
           <li key={s.name} className="py-2.5 flex gap-3 items-center">
             <a href={s.video.url} target="_blank" rel="noreferrer" className="relative w-12 h-16 shrink-0 rounded-lg overflow-hidden bg-line"><Img src={s.video.thumb} className="absolute inset-0 w-full h-full" /></a>
             <div className="min-w-0 flex-1">
-              <div className="font-semibold truncate">{s.name}</div>
-              <div className="text-xs text-muted truncate">{s.area} · <Pill p={s.video.platform} small /> @{s.video.handle} · {fmt(s.video.views)} views · {fmtDate(s.video.publishedAt)}</div>
+              <div className="font-semibold truncate">{s.name} <span className="font-normal text-xs text-muted">· {s.area}</span></div>
+              <div className="mt-0.5 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-xs text-muted"><Pill p={s.video.platform} small /><span>@{s.video.handle}</span><span>· {fmt(s.video.views)} views</span><span>· {fmtDate(s.video.publishedAt)}</span></div>
             </div>
             <a href={s.maps} target="_blank" rel="noreferrer" className="shrink-0 text-xs font-medium border border-line rounded-full px-3 py-1 hover:border-ink">Map</a>
           </li>
