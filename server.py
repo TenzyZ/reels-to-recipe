@@ -157,7 +157,26 @@ def parse_recipe(text):
     for g in ingredients:
         if g["item"].lower() not in seen:
             seen.add(g["item"].lower()); uniq.append(g)
+    if not steps and len(uniq) >= 3:
+        steps = prose_steps(t)
     return uniq[:18], steps[:16]
+
+VERBS = set("season mix whisk combine coat let fry remove add toss assemble wrap bake preheat cook heat stir place pour top serve blend chop slice mince simmer boil drain marinate transfer roll spread sprinkle garnish beat fold melt grill roast sear brush cut dip knead layer microwave refrigerate chill cover rest shape slowly then finally once while bring reduce return enjoy".split())
+
+def prose_steps(t):
+    body = re.sub(r"#\S+", "", t)
+    out = []
+    for sent in re.split(r"(?<=[.!?])\s+|\n+", body):
+        sent = sent.strip(" .*-•")
+        w = re.findall(r"[a-z]+", sent.lower())
+        if len(w) < 3 or len(sent) > 260:
+            continue
+        lead = w[2] if w[:2] in (["in", "a"], ["in", "another"], ["in", "one"]) else w[0]
+        if w[0] in VERBS or lead in VERBS or w[:2] in (["in", "a"], ["in", "another"], ["for", "the"], ["in", "one"]):
+            if (w[0] == "enjoy" and len(w) < 4) or re.search(r"let me know|follow|comment|link in bio|save this", sent.lower()):
+                continue
+            out.append(sent[:1].upper() + sent[1:])
+    return out if len(out) >= 2 else []
 
 STOP = set("a an the and or with my our your this that these to of for in on is it i you we so best easiest easy quick recipe recipes how make making made viral homemade simple perfect ultimate healthy delicious these those some i’m i'm im today today’s today's preparing cooking trying try".split())
 DISH = set("tenders nuggets parmesan biryani thighs drumsticks potatoes potato chicken pasta salad soup cake cookies cookie tacos taco bowl curry bread pizza burger burgers sandwich noodles rice wings pie brownies brownie muffins oats eggs steak salmon wrap wraps dip sauce stew chili lasagna risotto pancakes waffles toast smoothie cheesecake fries ramen dumplings sushi bites bars cupcakes tart quiche omelette shakshuka hummus falafel kebab biryani tikka masala gnocchi meatballs casserole flatbread focaccia croissant donuts granola parfait chocolate shrimp tofu beef pork lamb fish cod tuna dessert desserts burrito burritos matcha kunafa kanafa knafeh shawarma tteokbokki gelato crepe crepes mandi machboos luqaimat karak latte donut pastry pastries cheeseburger hotdog brisket bbq ribs dosa paratha".split())
@@ -239,7 +258,7 @@ def proof_for(query):
 CURATED_IDS = {v["url"].rstrip("/").split("/")[-1]: r["slug"] for r in RECIPES for v in [r["source"], *r["alsoMadeBy"]]}
 GENERIC_PLACES = {"dubai", "dubai, united arab emirates", "united arab emirates", "uae", "emirates", "burj khalifa", "united arab emirates pavilion", "expo city dubai"}
 VENUE = re.compile(r"uae|dxb|dubai|\.ae$|_ae$|ae$|caf|kitchen|bak|restaurant|burger|sweet|eat|food|bar|grill|house|coffee|lounge|taco|sushi|pizza|kunafa|kanafa|chocolate|dessert|cream|bites|brew|tea|matcha|mexican|diner|bistro|patisserie|donut|krispy|dunkin|laban")
-PANTRY = set("flour sugar salt oil water honey vanilla powder baking soda yeast cocoa matcha syrup vinegar soy sesame cornstarch starch cinnamon cumin paprika oregano basil thyme rosemary nutmeg pepper juice zest jam nuts pistachio pistachios almond almonds walnut hazelnut peanut tortilla tortillas beans rice pasta noodles bread buns cheese sauce mayo mayonnaise ketchup mustard salsa kataifi phyllo ghee chocolate chips lettuce corn".split())
+PANTRY = set("anchovy anchovies capers caper egg eggs yolk yolks lemon lime worcestershire romaine onion onions garlic tomato tomatoes cucumber croutons parmesan mozzarella cream butter milk yogurt flour sugar salt oil water honey vanilla powder baking soda yeast cocoa matcha syrup vinegar soy sesame cornstarch starch cinnamon cumin paprika oregano basil thyme rosemary nutmeg pepper juice zest jam nuts pistachio pistachios almond almonds walnut hazelnut peanut tortilla tortillas beans rice pasta noodles bread buns cheese sauce mayo mayonnaise ketchup mustard salsa kataifi phyllo ghee chocolate chips lettuce corn".split())
 
 def search(filters, limit, projection="default"):
     return oriane("search_contents", {"operator": "and", "projection": projection, "limit": limit, "sort": [{"by": "viewsCount"}], "filters": filters})
@@ -283,17 +302,25 @@ def borrow_recipe(query, skip_pid):
             return found
     return [], [], None
 
+VARIANTS = re.compile(r"\b(wraps?|burgers?|sandwich(es)?|croissants?|knots?|tacos?|pizza|toast|bites|sliders?)\b")
+
 def borrow_one(query, skip_pid):
-    d = search({"format": {"includes": ["video"]}, "caption": {"includesExactly": {"values": [query, "ingredients"], "operator": "and"}}}, 5, "full")
-    for c in d["data"]["results"]:
+    d = search({"format": {"includes": ["video"]}, "caption": {"includesExactly": {"values": [query, "ingredients"], "operator": "and"}}}, 10, "full")
+    best, best_score = ([], [], None), -1
+    for rank, c in enumerate(d["data"]["results"]):
         if c.get("platformId") == skip_pid:
             continue
         media = (c.get("media") or [{}])[0]
         ing, steps = parse_recipe("\n".join(filter(None, [c.get("caption"), txt(media.get("transcript"))])))
         food = [g for g in ing if foodish(g["item"])]
-        if len(food) >= 3 and len(food) >= 0.6 * len(ing):
-            return food, steps, to_video(c)
-    return [], [], None
+        if len(food) < 3 or len(food) < 0.6 * len(ing):
+            continue
+        first = re.split(r"[\n.!?]", (c.get("caption") or "").lower(), maxsplit=1)[0]
+        exact = query in first and not (VARIANTS.search(first) and not VARIANTS.search(query))
+        score = (10 if len(steps) >= 2 else 0) + (5 if exact else 0) - rank * 0.1
+        if score > best_score:
+            best, best_score = (ing, steps, to_video(c)), score
+    return best
 
 def lookup(url):
     platform, pid = parse_url(url)
