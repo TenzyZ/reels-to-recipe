@@ -41,3 +41,7 @@ body { @apply bg-[#EFE6DA] text-ink font-sans antialiased; }
 .cover-front { background: radial-gradient(120% 90% at 30% 20%, #E4502A, #A8361A 70%); box-shadow: inset 10px 0 18px -8px rgba(0,0,0,.35); }
 .cover-front::before { content: ""; position: absolute; inset: 18px; border: 1px solid rgba(246,215,122,.45); border-radius: 6px; }
 .page-left, .page-right { background-image: repeating-linear-gradient(transparent 0 31px, rgba(234,223,210,.35) 31px 32px); }
+.leaf.is-flipped .face-front,
+.leaf:not(.is-flipped) .face-back,
+.book.is-open .cover .face-front,
+.book.leaf-flipped .cover .face-back { pointer-events: none; }
