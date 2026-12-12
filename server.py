@@ -25,8 +25,12 @@ def oriane(tool, args):
         return r["structuredContent"]
     return json.loads(r["content"][0]["text"])
 
+SHORT_HOSTS = {"vm.tiktok.com", "vt.tiktok.com", "youtu.be", "instagr.am"}
+
 def resolve(url):
-    if re.search(r"(vm|vt)\.tiktok\.com|youtu\.be|instagr\.am|tiktok\.com/t/", url):
+    parsed = urllib.parse.urlparse(url if "://" in url else "https://" + url)
+    host = (parsed.hostname or "").lower()
+    if parsed.scheme in ("http", "https") and (host in SHORT_HOSTS or (host.endswith("tiktok.com") and parsed.path.startswith("/t/"))):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
             return urllib.request.urlopen(req, timeout=10).geturl()
@@ -217,6 +221,8 @@ def lookup(url):
         "alsoMadeBy": [v for v in sample if not v["url"].endswith(pid) and not v["url"].endswith(pid + "/")][:3],
     }
     out = {"source": how, "video": video, "recipe": recipe}
+    if len(CACHE) > 500:
+        CACHE.clear()
     CACHE[key] = out
     return 200, out
 

@@ -329,9 +329,8 @@ function Book({ m, onReset }: { m: Match; onReset: () => void }) {
       <div className="mt-4 flex gap-5">
         <a href={v.url} target="_blank" rel="noreferrer" className="relative w-[120px] shrink-0 aspect-[9/16] rounded-xl overflow-hidden bg-line group">
           <Img src={v.thumb} className="absolute inset-0 w-full h-full" />
-          <div className="absolute inset-0 flex items-center justify-center bg-black/10 group-hover:bg-black/30 transition">
-            <span className="w-10 h-10 rounded-full bg-white/90 flex items-center justify-center text-ink">▶</span>
-          </div>
+          <div className="absolute inset-0 ring-1 ring-inset ring-black/10 rounded-xl group-hover:bg-black/10 transition" />
+          <span aria-hidden className="absolute bottom-1.5 right-1.5 w-7 h-7 rounded-full bg-white/95 shadow flex items-center justify-center text-ink text-[10px]">▶</span>
         </a>
         <div className="min-w-0">
           <div className="flex items-center gap-2">
