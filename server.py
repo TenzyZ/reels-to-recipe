@@ -157,7 +157,7 @@ def parse_recipe(text):
     for g in ingredients:
         if g["item"].lower() not in seen:
             seen.add(g["item"].lower()); uniq.append(g)
-    return uniq[:18], steps[:10]
+    return uniq[:18], steps[:16]
 
 STOP = set("a an the and or with my our your this that these to of for in on is it i you we so best easiest easy quick recipe recipes how make making made viral homemade simple perfect ultimate healthy delicious these those some i’m i'm im today today’s today's preparing cooking trying try".split())
 DISH = set("tenders nuggets parmesan biryani thighs drumsticks potatoes potato chicken pasta salad soup cake cookies cookie tacos taco bowl curry bread pizza burger burgers sandwich noodles rice wings pie brownies brownie muffins oats eggs steak salmon wrap wraps dip sauce stew chili lasagna risotto pancakes waffles toast smoothie cheesecake fries ramen dumplings sushi bites bars cupcakes tart quiche omelette shakshuka hummus falafel kebab biryani tikka masala gnocchi meatballs casserole flatbread focaccia croissant donuts granola parfait chocolate shrimp tofu beef pork lamb fish cod tuna dessert desserts burrito burritos matcha kunafa kanafa knafeh shawarma tteokbokki gelato crepe crepes mandi machboos luqaimat karak latte donut pastry pastries cheeseburger hotdog brisket bbq ribs dosa paratha".split())
