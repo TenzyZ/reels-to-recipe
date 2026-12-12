@@ -355,9 +355,9 @@ function Book({ m, onReset }: { m: Match; onReset: () => void }) {
           </div>
           <div className="font-serif text-3xl mt-2">{fmt(r.proof.videos)} videos · {fmt(r.proof.totalViews)} views</div>
           <p className="text-sm text-cream/70 mt-1">Videos matching "{r.proof.query}" on TikTok, Instagram and YouTube. {t.blurb}</p>
-          <div className="mt-3 flex -space-x-2">
-            {r.alsoMadeBy.slice(0, 6).map((a) => <Img key={a.url} src={a.avatar} className="w-8 h-8 rounded-full ring-2 ring-ink" />)}
-            {r.proof.videos > r.alsoMadeBy.slice(0, 6).length && <span className="ml-4 pl-2 text-xs text-cream/70 self-center">and {fmt(Math.max(r.proof.videos - Math.min(r.alsoMadeBy.length, 6), 0))} more videos</span>}
+          <div className="mt-3 flex items-center gap-3">
+            <div className="flex -space-x-2">{r.alsoMadeBy.slice(0, 6).map((a) => <Img key={a.url} src={a.avatar} className="w-8 h-8 rounded-full ring-2 ring-ink" />)}</div>
+            {r.proof.videos > r.alsoMadeBy.slice(0, 6).length && <span className="text-xs text-cream/70">and {fmt(Math.max(r.proof.videos - Math.min(r.alsoMadeBy.length, 6), 0))} more videos</span>}
           </div>
         </div>
       </div>
@@ -390,7 +390,7 @@ function Book({ m, onReset }: { m: Match; onReset: () => void }) {
           );
         })}
       </ul>
-      <button onClick={() => setFlipped(true)} className="mt-auto self-end inline-flex items-center gap-2 bg-ink text-cream font-medium px-5 py-2.5 rounded-full hover:bg-black">Turn the page: method <Arrow /></button>
+      <button onClick={() => setFlipped(true)} className="mt-auto self-end hidden md:inline-flex items-center gap-2 bg-ink text-cream font-medium px-5 py-2.5 rounded-full hover:bg-black">Turn the page: method <Arrow /></button>
     </div>
   );
 
@@ -408,7 +408,7 @@ function Book({ m, onReset }: { m: Match; onReset: () => void }) {
           </li>
         ))}
       </ol>
-      <button onClick={() => setFlipped(false)} className="mt-auto self-start text-sm text-muted hover:text-ink">← Back to ingredients</button>
+      <button onClick={() => setFlipped(false)} className="mt-auto self-start hidden md:block text-sm text-muted hover:text-ink">← Back to ingredients</button>
     </div>
   );
 
