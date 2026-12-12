@@ -7,6 +7,7 @@ export type Recipe = {
   source: Video & { comments: number | null; followers: number | null; verified: boolean | null; duration: number | null };
   proof: { query: string; videos: number; totalViews: number; avgViews: number; avgEngagement: number | null };
   alsoMadeBy: Video[];
+  caption?: string;
 };
 export const RECIPES = data.recipes as Recipe[];
 export const bySlug = (s: string) => RECIPES.find((r) => r.slug === s)!;

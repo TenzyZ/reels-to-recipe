@@ -7,7 +7,10 @@ const TOTAL_VIEWS = RECIPES.reduce((a, r) => a + r.proof.totalViews, 0);
 const CREATORS = new Set(ALL_VIDEOS.map(({ v }) => v.platform + v.handle)).size;
 const TRY = ["marry-me-chicken", "dubai-chocolate", "birria-tacos"].map(bySlug);
 
-type Match = { r: Recipe; v: Video };
+type Match = { r: Recipe; v: Video; live?: string };
+type Lookup = { error?: string; source?: string; video?: Video; slug?: string; recipe?: Recipe };
+const isLink = (s: string) => /^(https?:\/\/|www\.)|(tiktok|instagram|youtube|youtu)\.(com|be)/i.test(s.trim());
+const wait = (ms: number) => new Promise((res) => setTimeout(res, ms));
 
 function findMatch(input: string): Match | null {
   const s = input.trim().toLowerCase();
@@ -36,21 +39,45 @@ function Arrow() {
 
 export default function Landing() {
   const [url, setUrl] = useState("");
-  const [error, setError] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const [phase, setPhase] = useState<"idle" | "processing" | "book">("idle");
   const [match, setMatch] = useState<Match | null>(null);
   const stage = useRef<HTMLDivElement>(null);
+  const runId = useRef(0);
 
-  const run = (value: string) => {
-    const m = findMatch(value);
-    if (!m) { setError(true); return; }
-    setError(false); setMatch(m); setPhase("processing");
+  const run = async (value: string) => {
+    const local = findMatch(value);
+    const link = isLink(value);
+    if (!link && !local) { setError(`Paste a TikTok, Instagram or YouTube link, or type a dish like "birria tacos".`); return; }
+    const id = ++runId.current;
+    setError(null); setMatch(link ? null : local); setPhase("processing");
     setTimeout(() => stage.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 50);
-    setTimeout(() => setPhase("book"), 3600);
+    const minDelay = wait(3600);
+    let next: Match | null = local;
+    let failure: string | null = null;
+    if (link) {
+      try {
+        const res = await fetch(`/api/lookup?url=${encodeURIComponent(value.trim())}`);
+        const d: Lookup = await res.json();
+        if (id !== runId.current) return;
+        if (res.ok && d.video) {
+          const r = d.recipe ?? (d.slug ? bySlug(d.slug) : undefined);
+          if (r) next = { r, v: d.video, live: d.source };
+        } else failure = d.error ?? "Oriane couldn't read that link.";
+      } catch {
+        failure = "Couldn't reach Oriane. Check your connection and try again.";
+      }
+      if (id !== runId.current) return;
+      if (next) setMatch(next);
+    }
+    await minDelay;
+    if (id !== runId.current) return;
+    if (!next) { setPhase("idle"); setError(failure ?? "We couldn't read that link."); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
+    setPhase("book");
   };
   const tryOne = (r: Recipe, v: Video = r.source) => { setUrl(v.url); run(v.url); };
   const paste = async () => { try { const t = await navigator.clipboard.readText(); if (t) setUrl(t); } catch { /* clipboard blocked */ } };
-  const reset = () => { setPhase("idle"); setMatch(null); setUrl(""); window.scrollTo({ top: 0, behavior: "smooth" }); };
+  const reset = () => { runId.current++; setPhase("idle"); setMatch(null); setUrl(""); window.scrollTo({ top: 0, behavior: "smooth" }); };
 
   return (
     <div className="bg-cream text-ink min-h-full overflow-x-hidden">
@@ -84,7 +111,7 @@ export default function Landing() {
               <span className="pl-3 text-muted"><LinkIcon /></span>
               <input
                 value={url}
-                onChange={(e) => { setUrl(e.target.value); setError(false); }}
+                onChange={(e) => { setUrl(e.target.value); setError(null); }}
                 placeholder="Paste a TikTok, Instagram or YouTube recipe link"
                 className="flex-1 min-w-0 bg-transparent outline-none text-[15px] py-3 placeholder:text-muted/70"
                 aria-label="Recipe video link"
@@ -95,7 +122,7 @@ export default function Landing() {
               </button>
             </div>
             {error && (
-              <p className="mt-3 text-sm text-tomato">We can't read that link in this demo yet. Try one of the reels below, or type a dish like "birria tacos".</p>
+              <p role="alert" className="mt-3 text-sm text-tomato">{error}</p>
             )}
             <div className="mt-4 flex flex-wrap items-center justify-center gap-2 text-sm">
               <span className="text-muted">Try one:</span>
@@ -114,9 +141,9 @@ export default function Landing() {
       </header>
 
       <div ref={stage} className="scroll-mt-20">
-        {phase !== "idle" && match && (
+        {phase !== "idle" && (phase === "processing" || match) && (
           <section className="max-w-6xl mx-auto px-6 py-16">
-            {phase === "processing" ? <Processing m={match} /> : <Book m={match} onReset={reset} />}
+            {phase === "processing" ? <Processing m={match} /> : <Book key={match!.r.slug + match!.v.url} m={match!} onReset={reset} />}
           </section>
         )}
       </div>
@@ -162,16 +189,15 @@ export default function Landing() {
               const t = proofTier(r.proof.videos);
               return (
                 <button key={r.slug} onClick={() => tryOne(r)} className="group text-left bg-white/5 hover:bg-white/10 rounded-2xl overflow-hidden border border-white/10 transition">
-                  <div className="relative aspect-[4/5]">
+                  <div className="relative aspect-[4/5] overflow-hidden">
                     <Img src={r.source.thumb} className="absolute inset-0 w-full h-full group-hover:scale-105 transition duration-500" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent" />
-                    <span className={`absolute top-2.5 left-2.5 text-[10px] font-semibold px-2 py-0.5 rounded-full ${t.tone}`}>{t.label}</span>
-                    <div className="absolute bottom-3 left-3 right-3">
-                      <div className="font-serif text-lg leading-tight">{r.title}</div>
-                      <div className="mt-1 text-xs text-white/70">{fmt(r.proof.videos)} videos · {fmt(r.proof.totalViews)} views</div>
-                    </div>
+                    <span className={`absolute top-2.5 left-2.5 text-[10px] font-semibold px-2 py-0.5 rounded-full shadow ${t.tone}`}>{t.label}</span>
                   </div>
-                  <div className="px-3 py-2.5 flex items-center gap-2 text-[11px] text-white/70">
+                  <div className="px-3 pt-3">
+                    <div className="font-serif text-lg leading-tight line-clamp-2 min-h-[2.5em]">{r.title}</div>
+                    <div className="mt-1 text-xs text-white/70">{fmt(r.proof.videos)} videos · {fmt(r.proof.totalViews)} views</div>
+                  </div>
+                  <div className="px-3 py-2.5 flex items-center gap-2 text-[11px] text-white/70 min-w-0">
                     <Pill p={r.source.platform} small /> @{r.source.handle}
                   </div>
                 </button>
@@ -226,13 +252,14 @@ function Marquee({ onPick }: { onPick: (r: Recipe, v: Video) => void }) {
     <div className="relative pb-20 marquee-mask">
       <div className="flex gap-4 w-max marquee">
         {[...items, ...items, ...items, ...items].map(({ v, r }, i) => (
-          <button key={i} onClick={() => onPick(r, v)} className="group relative w-[170px] aspect-[9/14] rounded-2xl overflow-hidden bg-line shrink-0 shadow-md text-left" style={{ transform: `rotate(${(i % 5) - 2}deg)` }}>
-            <Img src={v.thumb} className="absolute inset-0 w-full h-full group-hover:scale-105 transition duration-500" />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
-            <div className="absolute top-2 left-2"><Pill p={v.platform} small /></div>
-            <div className="absolute bottom-2.5 left-2.5 right-2.5 text-white">
-              <div className="text-[11px] font-medium truncate">@{v.handle}</div>
-              <div className="text-[10px] opacity-80">{fmt(v.views)} views · {fmtDate(v.publishedAt)}</div>
+          <button key={i} onClick={() => onPick(r, v)} aria-label={`Convert ${r.title} by @${v.handle}`} className="group w-[170px] rounded-2xl overflow-hidden bg-white shrink-0 shadow-md text-left border border-line" style={{ transform: `rotate(${(i % 5) - 2}deg)` }}>
+            <div className="relative aspect-[9/12] overflow-hidden bg-line">
+              <Img src={v.thumb} className="absolute inset-0 w-full h-full group-hover:scale-105 transition duration-500" />
+              <div className="absolute top-2 left-2"><Pill p={v.platform} small /></div>
+            </div>
+            <div className="px-2.5 py-2">
+              <div className="text-[11px] font-semibold truncate">@{v.handle}</div>
+              <div className="text-[10px] text-muted">{fmt(v.views)} views · {fmtDate(v.publishedAt)}</div>
             </div>
           </button>
         ))}
@@ -241,40 +268,40 @@ function Marquee({ onPick }: { onPick: (r: Recipe, v: Video) => void }) {
   );
 }
 
-const STEPS = ["Reading the creator's caption", "Pulling ingredients from the transcript", "Counting other creators who made it", "Binding it into your cookbook"];
+const STEPS = ["Fetching the reel from Oriane", "Reading the creator's caption", "Pulling ingredients from the transcript", "Counting other creators who made it", "Binding it into your cookbook"].filter((x) => x !== "Reading the creator's caption");
 
-function Processing({ m }: { m: Match }) {
+function Processing({ m }: { m: Match | null }) {
   const [i, setI] = useState(0);
-  useEffect(() => { const t = setInterval(() => setI((x) => Math.min(x + 1, STEPS.length)), 850); return () => clearInterval(t); }, []);
-  const chips = m.r.ingredients.slice(0, 8);
+  useEffect(() => { const t = setInterval(() => setI((x) => Math.min(x + 1, STEPS.length - 1)), 850); return () => clearInterval(t); }, []);
+  const step = m ? i : 0;
+  const chips = m ? m.r.ingredients.slice(0, 8) : [];
   return (
     <div className="grid md:grid-cols-[auto_1fr] gap-12 items-center max-w-4xl mx-auto rise">
       <div className="relative mx-auto">
         <div className="relative w-[240px] aspect-[9/16] rounded-[28px] overflow-hidden bg-ink shadow-2xl ring-4 ring-white">
-          <Img src={m.v.thumb} className="absolute inset-0 w-full h-full" />
+          {m && <Img src={m.v.thumb} className="absolute inset-0 w-full h-full rise" />}
           <div className="absolute inset-0 bg-ink/30" />
           <div className="absolute left-0 right-0 h-24 bg-gradient-to-b from-transparent via-tomato/50 to-transparent scanline" />
-          <div className="absolute top-3 left-3"><Pill p={m.v.platform} small /></div>
-          <div className="absolute bottom-3 left-3 right-3 text-white text-xs">
-            <div className="font-semibold">@{m.v.handle}</div>
-            <div className="opacity-80">{fmt(m.v.views)} views · {fmtDate(m.v.publishedAt)}</div>
-          </div>
+          {m && <div className="absolute top-3 left-3"><Pill p={m.v.platform} small /></div>}
+        </div>
+        <div className="mt-3 text-center text-sm min-h-[40px]">
+          {m ? (<><div className="font-semibold">@{m.v.handle}</div><div className="text-muted text-xs">{fmt(m.v.views)} views · {fmtDate(m.v.publishedAt)}</div></>) : <div className="text-muted">Looking it up on Oriane…</div>}
         </div>
       </div>
       <div>
         <div className="text-xs font-semibold uppercase tracking-[0.2em] text-tomato">Turning it into a recipe</div>
-        <h3 className="font-serif text-4xl mt-2">{m.r.title}</h3>
+        <h3 className="font-serif text-4xl mt-2">{m ? m.r.title : "Finding your reel…"}</h3>
         <ul className="mt-8 space-y-4">
           {STEPS.map((s, k) => (
-            <li key={s} className={`flex items-center gap-3 transition ${k <= i ? "opacity-100" : "opacity-30"}`}>
-              <span className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-semibold ${k < i ? "bg-basil text-white" : k === i ? "border-2 border-tomato border-t-transparent animate-spin" : "border border-line"}`}>
-                {k < i ? "✓" : ""}
+            <li key={s} className={`flex items-center gap-3 transition ${k <= step ? "opacity-100" : "opacity-30"}`}>
+              <span className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-semibold ${k < step ? "bg-basil text-white" : k === step ? "border-2 border-tomato border-t-transparent animate-spin" : "border border-line"}`}>
+                {k < step ? "✓" : ""}
               </span>
-              <span className="text-lg">{s}{k === 2 && k < i && <span className="text-muted"> · {fmt(m.r.proof.videos)} found</span>}</span>
+              <span className="text-lg">{s}{k === 2 && k < step && m && <span className="text-muted"> · {fmt(m.r.proof.videos)} found</span>}</span>
             </li>
           ))}
         </ul>
-        <div className="mt-8 h-1.5 bg-line rounded-full overflow-hidden"><div className="h-full bg-tomato progress" /></div>
+        <div className="mt-8 h-1.5 bg-line rounded-full overflow-hidden"><div className={`h-full bg-tomato ${m ? "progress" : "w-1/4 animate-pulse"}`} /></div>
         <div className="mt-6 text-xs font-semibold uppercase tracking-[0.2em] text-muted">Ingredients found</div>
         <div className="mt-3 flex flex-wrap gap-2 min-h-[64px]">
           {chips.map((c, k) => (
@@ -287,7 +314,9 @@ function Processing({ m }: { m: Match }) {
 }
 
 function Book({ m, onReset }: { m: Match; onReset: () => void }) {
-  const { r, v } = m;
+  const { r, v, live } = m;
+  const isLive = r.slug.startsWith("live-");
+  const meta = [r.meal, r.mins ? `${r.mins} min` : "", r.serves ? `Serves ${r.serves}` : ""].filter(Boolean).join(" · ");
   const [open, setOpen] = useState(false);
   const [flipped, setFlipped] = useState(false);
   const [have, setHave] = useState<string[]>([]);
@@ -296,7 +325,7 @@ function Book({ m, onReset }: { m: Match; onReset: () => void }) {
 
   const LeftPage = (
     <div className="page-left h-full p-8 lg:p-10 flex flex-col">
-      <div className="text-[11px] font-semibold uppercase tracking-[0.2em] text-muted">Your reel</div>
+      <div className="flex items-center gap-2"><span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-muted">Your reel</span>{live && <span className="text-[10px] font-semibold bg-basil text-white rounded-full px-2 py-0.5">Live from Oriane</span>}</div>
       <div className="mt-4 flex gap-5">
         <a href={v.url} target="_blank" rel="noreferrer" className="relative w-[120px] shrink-0 aspect-[9/16] rounded-xl overflow-hidden bg-line group">
           <Img src={v.thumb} className="absolute inset-0 w-full h-full" />
@@ -329,7 +358,7 @@ function Book({ m, onReset }: { m: Match; onReset: () => void }) {
           <p className="text-sm text-cream/70 mt-1">Videos matching "{r.proof.query}" on TikTok, Instagram and YouTube. {t.blurb}</p>
           <div className="mt-3 flex -space-x-2">
             {r.alsoMadeBy.slice(0, 6).map((a) => <Img key={a.url} src={a.avatar} className="w-8 h-8 rounded-full ring-2 ring-ink" />)}
-            <span className="ml-4 pl-2 text-xs text-cream/70 self-center">and {fmt(Math.max(r.proof.videos - 6, 0))} more creators</span>
+            {r.proof.videos > r.alsoMadeBy.slice(0, 6).length && <span className="ml-4 pl-2 text-xs text-cream/70 self-center">and {fmt(Math.max(r.proof.videos - Math.min(r.alsoMadeBy.length, 6), 0))} more videos</span>}
           </div>
         </div>
       </div>
@@ -338,10 +367,16 @@ function Book({ m, onReset }: { m: Match; onReset: () => void }) {
 
   const Ingredients = (
     <div className="page-right h-full p-8 lg:p-10 flex flex-col">
-      <div className="text-[11px] font-semibold uppercase tracking-[0.2em] text-tomato">{r.meal} · {r.mins} min · Serves {r.serves}</div>
+      <div className="text-[11px] font-semibold uppercase tracking-[0.2em] text-tomato">{meta}</div>
       <h3 className="font-serif text-4xl leading-tight mt-2">{r.title}</h3>
       <div className="mt-2 text-sm text-muted">Written from @{r.source.handle}'s caption and video</div>
       <div className="mt-6 flex items-baseline justify-between"><h4 className="font-semibold">Ingredients</h4><span className="text-xs text-muted">{have.length}/{r.ingredients.length} in your kitchen</span></div>
+      {r.ingredients.length === 0 && (
+        <div className="mt-3 text-sm text-muted">
+          <p>@{r.source.handle} didn't list the ingredients in the caption. Here's what they wrote:</p>
+          <p className="mt-3 italic text-ink/80 line-clamp-[8] whitespace-pre-line">{r.caption || "No caption."}</p>
+        </div>
+      )}
       <ul className="mt-3 grid grid-cols-1 lg:grid-cols-2 gap-x-6 overflow-y-auto no-scrollbar">
         {r.ingredients.map((g) => {
           const on = have.includes(g.item);
@@ -363,6 +398,9 @@ function Book({ m, onReset }: { m: Match; onReset: () => void }) {
   const Method = (
     <div className="page-left h-full p-8 lg:p-10 flex flex-col">
       <div className="text-[11px] font-semibold uppercase tracking-[0.2em] text-muted">Method</div>
+      {r.steps.length === 0 && (
+        <p className="mt-4 text-muted">The steps are shown in the video, not written in the caption. <a href={v.url} target="_blank" rel="noreferrer" className="text-tomato underline underline-offset-4">Watch it on {platformName(v.platform)}</a> and cook along.</p>
+      )}
       <ol className="mt-4 space-y-4 overflow-y-auto no-scrollbar">
         {r.steps.map((s, k) => (
           <li key={k} className="flex gap-4">
@@ -380,10 +418,16 @@ function Book({ m, onReset }: { m: Match; onReset: () => void }) {
       <div className="text-[11px] font-semibold uppercase tracking-[0.2em] text-tomato">Saved to your cookbook</div>
       <h3 className="font-serif text-3xl mt-2">Cook it this week</h3>
       <div className="mt-5 flex flex-col gap-2">
-        <a href={`/app#open=${r.slug}`} className="inline-flex items-center justify-between bg-tomato text-white font-semibold px-5 py-3 rounded-xl hover:brightness-95">Add to my week <Arrow /></a>
-        <a href="/app#tab=groceries" className="inline-flex items-center justify-between border border-line bg-white font-medium px-5 py-3 rounded-xl hover:border-ink">See the grocery list <Arrow /></a>
+        {isLive ? (
+          <a href={v.url} target="_blank" rel="noreferrer" className="inline-flex items-center justify-between bg-tomato text-white font-semibold px-5 py-3 rounded-xl hover:brightness-95">Watch the original on {platformName(v.platform)} <Arrow /></a>
+        ) : (
+          <>
+            <a href={`/app#open=${r.slug}`} className="inline-flex items-center justify-between bg-tomato text-white font-semibold px-5 py-3 rounded-xl hover:brightness-95">Add to my week <Arrow /></a>
+            <a href="/app#tab=groceries" className="inline-flex items-center justify-between border border-line bg-white font-medium px-5 py-3 rounded-xl hover:border-ink">See the grocery list <Arrow /></a>
+          </>
+        )}
       </div>
-      <h4 className="mt-7 font-semibold">Also made by</h4>
+      {r.alsoMadeBy.length > 0 && <h4 className="mt-7 font-semibold">Also made by</h4>}
       <div className="mt-3 grid grid-cols-3 gap-3">
         {r.alsoMadeBy.slice(0, 3).map((a) => (
           <a key={a.url} href={a.url} target="_blank" rel="noreferrer" className="block">
