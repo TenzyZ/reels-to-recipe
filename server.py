@@ -242,7 +242,9 @@ def dubai_spots(query):
             continue
         seen.add(name.lower())
         area = loc if loc and loc.lower() not in GENERIC_PLACES and loc != name else "Dubai"
-        quote = re.split(r"(?<=[.!?])\s|\n", re.sub(r"#\S+", "", c.get("caption") or "").strip())[0]
+        keys = [w for w in query.lower().split() if w not in STOP] or [query.lower()]
+        sents = [x.strip() for x in re.split(r"(?<=[.!?])\s|\n", re.sub(r"#\S+", "", c.get("caption") or "")) if x.strip()]
+        quote = next((x for x in sents if any(k in x.lower() for k in keys)), "")
         quote = quote if len(quote) <= 140 else quote[:137].rsplit(" ", 1)[0] + "…"
         spots.append({"name": name, "venueUrl": f"https://www.instagram.com/{venue}/" if venue else None, "area": area,
                       "maps": "https://www.google.com/maps/search/" + urllib.parse.quote(f"{venue or loc} {area} Dubai"), "quote": quote, "video": to_video(c)})
@@ -340,8 +342,9 @@ def analyse(c, how, pid):
         why.append(f"{c['engagementRatePerViews']:.1f}% of viewers liked, commented or shared this reel.")
     if dubai_total:
         why.append(f"{dubai_total:,} geotagged videos show people eating it in Dubai.")
-    if spots and spots[0]["quote"]:
-        why.append(f"\u201c{spots[0]['quote']}\u201d \u2014 @{spots[0]['video']['handle']}")
+    q = next((sp for sp in spots if sp["quote"]), None)
+    if q:
+        why.append(f"\u201c{q['quote']}\u201d \u2014 @{q['video']['handle']}")
     recipe = {
         "slug": "food-" + pid, "title": title, "meal": "Spotted in your feed", "mins": 0, "serves": 0, "tags": [],
         "ingredients": b_ing, "steps": b_steps, "caption": (c.get("caption") or "")[:600], "source": video, "proof": proof, "alsoMadeBy": also,
