@@ -355,8 +355,8 @@ function Book({ m, onReset }: { m: Match; onReset: () => void }) {
           </div>
           <div className="font-serif text-3xl mt-2">{fmt(r.proof.videos)} videos · {fmt(r.proof.totalViews)} views</div>
           <p className="text-sm text-cream/70 mt-1">Videos matching "{r.proof.query}" on TikTok, Instagram and YouTube. {t.blurb}</p>
-          <div className="mt-3 flex items-center gap-3">
-            <div className="flex -space-x-2">{r.alsoMadeBy.slice(0, 6).map((a) => <Img key={a.url} src={a.avatar} className="w-8 h-8 rounded-full ring-2 ring-ink" />)}</div>
+          <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2">
+            <div className="flex shrink-0 -space-x-2">{r.alsoMadeBy.slice(0, 6).map((a) => <Img key={a.url} src={a.avatar} className="w-8 h-8 shrink-0 rounded-full ring-2 ring-ink" />)}</div>
             {r.proof.videos > r.alsoMadeBy.slice(0, 6).length && <span className="text-xs text-cream/70">and {fmt(Math.max(r.proof.videos - Math.min(r.alsoMadeBy.length, 6), 0))} more videos</span>}
           </div>
         </div>
