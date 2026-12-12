@@ -45,3 +45,5 @@ body { @apply bg-[#EFE6DA] text-ink font-sans antialiased; }
 .leaf:not(.is-flipped) .face-back,
 .book.is-open .cover .face-front,
 .book.leaf-flipped .cover .face-back { pointer-events: none; }
+.sheet.leaf, .sheet.cover { pointer-events: none; }
+.leaf.is-flipped .face-back, .leaf:not(.is-flipped) .face-front, .book.is-open:not(.leaf-flipped) .cover .face-back, .book:not(.is-open) .cover .face-front { pointer-events: auto; }
