@@ -69,7 +69,7 @@ export default function App() {
           <div>Screen references: <span className="text-ink font-medium">Mobbin</span> (Blue Apron, BitePal)</div>
           <div>Built by: <span className="text-ink font-medium">Devin</span></div>
         </div>
-        <button onClick={reset} className="mt-6 text-xs underline text-muted">Reset demo</button>
+        <div className="mt-6 flex gap-4 text-xs text-muted"><a href="/" className="underline">← Back to the website</a><button onClick={reset} className="underline">Reset demo</button></div>
       </aside>
 
       <div className="relative w-full sm:w-[390px] h-[100dvh] sm:h-[min(844px,calc(100dvh-64px))] bg-cream sm:rounded-[44px] sm:shadow-2xl sm:ring-[10px] sm:ring-ink overflow-hidden flex flex-col">
