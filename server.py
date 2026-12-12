@@ -164,6 +164,28 @@ DISH = set("tenders nuggets parmesan biryani thighs drumsticks potatoes potato c
 FOOD = DISH | set("mukbang food foodie foodies foodtok foodreview eat eating eats ate tasting taste restaurant cafe brunch dinner lunch breakfast delicious yummy menu chef cooking cook recipe snack snacks drink coffee tea bakery dessert asmr spicy tasty".split())
 EMOJI_DISH = {"🌯": "burrito", "🍔": "burger", "🍕": "pizza", "🍣": "sushi", "🍜": "ramen", "🌮": "tacos", "🍩": "donut", "🍦": "ice cream", "🍰": "cake", "🍫": "chocolate", "🍵": "matcha", "🥐": "croissant", "🍗": "fried chicken", "🥙": "shawarma", "🍝": "pasta", "🥞": "pancakes", "🍪": "cookies", "🧁": "cupcakes"}
 
+FOREIGN_DISH = {
+    "سالاد سزار": "caesar salad", "سالاد_سزار": "caesar salad", "سزار": "caesar salad", "استیک": "steak", "استيك": "steak", "ستيك": "steak",
+    "پاستا": "pasta", "باستا": "pasta", "پیتزا": "pizza", "پیزا": "pizza", "بيتزا": "pizza", "همبرگر": "burger", "برگر": "burger", "برجر": "burger",
+    "کباب": "kebab", "كباب": "kebab", "کنافه": "kunafa", "كنافة": "kunafa", "كنافه": "kunafa", "شاورما": "shawarma", "شاورمه": "shawarma",
+    "سوشی": "sushi", "سوشي": "sushi", "فلافل": "falafel", "حمص": "hummus", "بریانی": "biryani", "برياني": "biryani", "مندي": "mandi",
+    "مجبوس": "machboos", "لقيمات": "luqaimat", "شوكولاتة دبي": "dubai chocolate", "شکلات دبی": "dubai chocolate", "کیک": "cake", "كيك": "cake",
+    "دونات": "donut", "کرپ": "crepe", "كريب": "crepe", "تاکو": "tacos", "تاكو": "tacos", "رامن": "ramen", "قورمه سبزی": "ghormeh sabzi",
+    "فسنجان": "fesenjan", "ته دیگ": "tahdig", "بستنی": "ice cream", "آيس كريم": "ice cream", "ماتشا": "matcha", "ماچا": "matcha",
+    "مرغ سوخاری": "fried chicken", "دجاج مقلي": "fried chicken", "کرک": "karak", "كرك": "karak", "مشاوي": "grills", "ورق عنب": "vine leaves",
+}
+FOREIGN_FOOD = ["خوشمزه", "رستوران", "کافه", "غذا", "مطعم", "لذيذ", "أكل", "طعام", "مطاعم", "كافيه", "منيو", "منو"]
+
+def foreign_dish(c, transcript):
+    lead = (c.get("caption") or "") + " " + " ".join(c.get("hashtags") or [])
+    tags = " ".join(c.get("hashtags") or [])
+    score = {}
+    for k, dish in FOREIGN_DISH.items():
+        n = 3 * tags.count(k) + 2 * lead.count(k) + transcript.count(k)
+        if n:
+            score[dish] = score.get(dish, 0) + n
+    return max(score, key=score.get) if score else None
+
 def title_of(c):
     raw = c.get("title") or c.get("caption") or ""
     raw = re.sub(r"Replying to @\S+|@\S+|#\S+|https?://\S+", " ", raw)
@@ -223,6 +245,8 @@ def search(filters, limit, projection="default"):
     return oriane("search_contents", {"operator": "and", "projection": projection, "limit": limit, "sort": [{"by": "viewsCount"}], "filters": filters})
 
 def dubai_spots(query):
+    if not query:
+        return [], 0
     cands = [query] + [w for w in query.split() if w in DISH and w != query]
     best, total = None, -1
     for q in cands:
@@ -251,6 +275,8 @@ def dubai_spots(query):
     return spots[:4], total
 
 def borrow_recipe(query, skip_pid):
+    if not query:
+        return [], [], None
     for q in [query] + [w for w in query.split() if w in DISH and w != query]:
         found = borrow_one(q, skip_pid)
         if found[2]:
@@ -312,6 +338,13 @@ def analyse(c, how, pid):
     words = re.findall(r"[a-z]+", low)
     food_hits = sum(1 for w in words if w in FOOD)
     title, query = title_of(c)
+    raw = text
+    if not query or not any(w in DISH for w in query.split()):
+        fd = foreign_dish(c, transcript)
+        if fd:
+            title, query = string.capwords(fd), fd
+            words.append(fd.split()[-1])
+    food_hits += sum(raw.count(k) for k in FOREIGN_FOOD)
     has_dish = curated is not None or any(w in DISH for w in words)
     if not has_dish and food_hits < 2:
         tags = [h for h in (c.get("hashtags") or [])][:5]
@@ -328,12 +361,19 @@ def analyse(c, how, pid):
             "caption": (c.get("caption") or "")[:600], "source": video, "proof": proof, "alsoMadeBy": also,
         }
         return {"kind": "recipe", "source": how, "video": video, "recipe": recipe}
+    if not query:
+        title = "Food review"
     spots, dubai_total = dubai_spots(proof["query"] or query)
     if curated:
         b_ing, b_steps, b_src = curated["ingredients"], curated["steps"], curated["source"]
     else:
         b_ing, b_steps, b_src = borrow_recipe(proof["query"] or query, pid)
     why = []
+    venue = next((m["profileHandle"] for m in c.get("mentions") or [] if m.get("profileHandle")), None)
+    place = c.get("locationName") or ""
+    if (venue or place) and (c.get("locationCity") or "").lower() != "dubai":
+        where = ", ".join(x for x in [place, c.get("locationCountry")] if x)
+        why.append(f"@{video['handle']} ate it at {'@' + venue if venue else place}{' in ' + where if where and venue else ''}. Here's where to find it in Dubai.")
     if proof["videos"]:
         why.append(f"{proof['videos']:,} videos about {proof['query']} across TikTok, Instagram and YouTube, watched {human(proof['totalViews'])} times.")
     if c.get("viewsRatePerFollowers") and c["viewsRatePerFollowers"] > 150:
