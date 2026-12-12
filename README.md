@@ -55,3 +55,7 @@ data/raw.json          raw Oriane results used to build recipes.json
 
 - The API key is read from the environment and is never committed.
 - Recipes come only from public captions and transcripts. Creators are always credited and linked; paid content is never bypassed.
+
+## Deploy on Vercel
+
+`vercel.json` builds the frontend from `app/` and serves `/api/lookup` as a Python function (`api/lookup.py`, which reuses `server.py`). Import the repo in Vercel, add `ORIANE_API_KEY` under **Settings → Environment Variables**, then deploy.
